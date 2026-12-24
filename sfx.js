@@ -57,6 +57,7 @@ const T={
   big:[[40,'dark',1.1],[400,'grim',.8],[550,'grim',.9],[700,'grim',1.2],[700,'boom',1]],
   ult:[[20,'dark',1.2],[330,'dark',.9],[550,'grim',1],[800,'rise',.44],[1250,'grim',1.3],[1250,'end']],
   ult2:[[20,'dark',1.2],[420,'grim',1],[720,'dark',.9],[1050,'grim',1.1],[1200,'dark',1.3],[1690,'swish',.6],[1730,'grim',1],[1980,'swish',.6],[2080,'grim',1.3],[2080,'end']]},
+ thunder:[[60,'rise',.3],[430,'bolt',1.3],[440,'boom',.9]],clone:[[60,'swish',.9],[260,'stab',1]],glass:[[0,'rise',.5],[500,'suck',.8],[900,'heal',.7]],phoenix:[[0,'flame'],[260,'rise',.6],[700,'heal',1]],morph:[[0,'rise',.7],[520,'clang'],[560,'bolt',1],[900,'burst',1.2],[1000,'heal',1]],god:[[0,'rise',.6],[250,'flame'],[900,'swish',1],[1240,'bolt',1.3],[1250,'end']],reflect:[[60,'clang'],[330,'burst',1.1]],
  guard:[[260,'swish',.6],[420,'clang']],hurt:[[260,'swish',.6],[420,'ouch']],kill:[[0,'suck'],[60,'burst',.5]]};
 return{T,play(ac,job,k,{crit,still}={}){setup(ac);const l=T[k==='crit'?job:'']?.hit||T[job]?.[k]||(Array.isArray(T[k])&&T[k]);if(!l)return;const t0=ac.currentTime+.01,end=l.reduce((m,e)=>Math.max(m,e[0]),0);
  if(still)return S[l[l.length-1][1]](t0,l[l.length-1][2]);
