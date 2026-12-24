@@ -32,6 +32,7 @@ const S={
  rise(t,d=.45){tone(t,d,'triangle',220,880,.24,d*.7);hiss(t,d,'bandpass',400,2600,.35,d*.8,1.5)},
  suck(t){tone(t,.34,'sine',900,260,.28,.1);hiss(t,.34,'bandpass',2200,500,.45,.16,2)},
  end(t){S.boom(t,1.1);[392,523,659,1047].forEach(f=>tone(t+.03,.75,'triangle',f,f,.17,.01))},
+ clang(t){hiss(t,.05,'highpass',4200,2600,.6,.001);[[1318,.5,.22],[1976,.45,.16],[3140,.35,.12],[4710,.2,.06]].forEach(([f,d,a])=>tone(t,d,'triangle',f*1.01,f,a,.001));tone(t,.12,'triangle',420,150,.6)},
  ouch(t){tone(t,.18,'square',270,85,.2);tone(t,.2,'triangle',330,80,.9);hiss(t,.12,'lowpass',1900,350,.7)}};
 // 每招：[毫秒, 聲音, 參數]；最後一項是命中
 const rep=(n,t,gap,k,v)=>Array.from({length:n},(_,i)=>[t+i*gap,k,typeof v==='function'?v(i):v]);
@@ -51,7 +52,7 @@ const T={
  d:{hit:[[170,'swish',.6],[480,'grim']],dark:[[180,'dark'],[620,'grim',1.25]],drain:[[180,'dark',.7],[420,'grim',.8],[430,'suck'],[770,'heal']],
   big:[[40,'dark',1.1],[400,'grim',.8],[550,'grim',.9],[700,'grim',1.2],[700,'boom',1]],
   ult:[[20,'dark',1.2],[330,'dark',.9],[550,'grim',1],[800,'rise',.44],[1250,'grim',1.3],[1250,'end']]},
- hurt:[[260,'swish',.6],[420,'ouch']],kill:[[0,'suck'],[60,'burst',.5]]};
+ guard:[[260,'swish',.6],[420,'clang']],hurt:[[260,'swish',.6],[420,'ouch']],kill:[[0,'suck'],[60,'burst',.5]]};
 return{T,play(ac,job,k,{crit,still}={}){setup(ac);const l=T[k==='crit'?job:'']?.hit||T[job]?.[k]||(Array.isArray(T[k])&&T[k]);if(!l)return;const t0=ac.currentTime+.01,end=l.reduce((m,e)=>Math.max(m,e[0]),0);
  if(still)return S[l[l.length-1][1]](t0,l[l.length-1][2]);
  for(const[ms,s,v]of l)S[s](t0+ms/1000,v);if(crit||k==='crit'){S.ring(t0+end/1000);S.thunk(t0+end/1000,.8)}}}
