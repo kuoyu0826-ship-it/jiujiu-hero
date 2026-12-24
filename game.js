@@ -189,21 +189,21 @@ const mk=(a,b,t)=>({a,b,t,o:t==='key'?null:opts(a,b,t)}),ansOf=q=>q.t==='gap'?q.
 // ---- 冒險 ----
 // G.st：walk 走動、ask 答題、aim 抓時機、hit 出招中、ok 答對、no 答錯、got 開到寶箱
 const KIND={k:'coin',s:'slime',c:'chest',b:'boss',m:'coin'};
-const LEN=64,/* 頭目在 63：開戰會後退將近 5 格，所以 54 到頭目之間不放機關 */co=(id,x,h)=>({id,k:'coin',img:'coin',x,z:0,r:1,h}),things=n=>[co('m0',1.2),co('m1',2.5),co('m2',3.8),co('m6',4.9,66),co('m3',23.4),co('m4',24.2),co('m5',25),co('m7',47.4,n===3?110:66),co('m8',50.4,n===3?110:66),...[7.5,23.6,45.4].map((x,i)=>({id:'s'+i,k:'slime',img:'s'+n,x,z:0,r:1.5,roam:1})),{...co('k0',18.4,88),gem:1,r:1.1},{...co('k1',16.4,104),gem:1,r:1.1},{id:'c0',k:'chest',img:'chest',x:10.4,z:0,r:1.3},{id:'c1',k:'chest',img:'chest',x:43,z:0,r:1.3},{id:'b',k:'boss',img:'b'+n,x:63,z:.8,r:2.2}];
+const LEN=79.6,/* 使用者要求裝置之間要有空地、不要重疊：任兩個裝置的邊緣至少隔 1 格（檢查：build/tests/lay.js）。頭目在 78.6：開戰會後退將近 5 格，所以 69 到頭目之間不放機關 */co=(id,x,h)=>({id,k:'coin',img:'coin',x,z:0,r:1,h}),things=n=>[co('m0',1.2),co('m1',2.5),co('m2',3.8),co('m6',4.9,66),co('m3',31),co('m4',31.8),co('m5',32.6),co('m7',61.3,n===3?110:66),co('m8',66,n===3?110:66),...[8,28.4,58.3].map((x,i)=>({id:'s'+i,k:'slime',img:'s'+n,x,z:0,r:1.5,roam:1})),{...co('k0',21.4,88),gem:1,r:1.1},{...co('k1',19.4,104),gem:1,r:1.1},{id:'c0',k:'chest',img:'chest',x:11.5,z:0,r:1.3},{id:'c1',k:'chest',img:'chest',x:54.9,z:0,r:1.3},{id:'b',k:'boss',img:'b'+n,x:78.6,z:.8,r:2.2}];
 // 地圖機關：越後面的關卡越多。大門上是乘法題，三把鑰匙各有一個號碼，帶對的那把才打得開
 const traps=n=>{const a=G.mix?1+rnd(9):n,b=2+rnd(8),ks=mix([b,...mix([b-2,b-1,b+1,b+2].filter(v=>v>0&&v<10)).slice(0,2)]),pit=(x,p=0)=>({t:'pit',x,w:32+n*2+p});G.lock={a,b};
-return{lair:55.2,feat:FEAT[n][0],hz:[pit(13.4),{t:'spring',x:16,m:n===3},...SCENE[n](pit),n>6&&n<9&&pit(49,-4),n>4&&{t:'spike',x:52.4,w:24}].filter(Boolean),keys:ks.map((v,i)=>({x:[34,36,38][i],h:70,v})),door:{g:G.mix?'D':'ACB'[(n-1)/3|0],x:41,k:b,text:`${a}×?=${a*b}`,done:`${a}×${b}=${a*b}`}}};
+return{lair:70.8,feat:FEAT[n][0],hz:[pit(15.5),{t:'spring',x:19,m:n===3},...SCENE[n](pit),n>6&&n<9&&pit(63.4,-4),n>4&&{t:'spike',x:68.1,w:24}].filter(Boolean),keys:ks.map((v,i)=>({x:[44.7,46.7,48.7][i],h:70,v})),door:{g:G.mix?'D':'ACB'[(n-1)/3|0],x:51.6,k:b,text:`${a}×?=${a*b}`,done:`${a}×${b}=${a*b}`}}};
 // 場景特色（使用者 2026-12-24「直接做」）：每關一種，取代原本的落石、噴火和第二個落穴。畫法和碰撞在 stage.js。FEAT 是 [開始說明的位置, 說明]
-const FEAT=[0,[13.6,'順風吹來了！跟著風跑得更快、跳得更遠。'],[2,'洞窟好暗！發光的蘑菇會照亮陷阱。'],[14,'踩到大蘑菇會彈得很高，洞口也能靠它跳過去！'],[15,'幽靈地板會消失！等它亮起來再過去。'],[15,'小心流沙！一直跳才不會沉下去。'],[14,'前面有滾石！看準時機跳過去。'],[15,'地面發亮就是熔岩要噴了，先停下來！'],[20,'冰面很滑，停下來會多滑一段！'],[13.5,'飛龍來了！地上有紅圈的地方會掉火球。']];
-const SCENE=[0,()=>[{t:'wind',x:19.6,w:110},{t:'wind',x:30,w:170}],
-()=>[4.9,11.4,15.1,21,26.6,30,34.4,44.2,49.2].map(x=>({t:'glow',x})).concat({t:'spike',x:32,w:24}),
-()=>[{t:'pit',x:29.6,w:168},...[[-50,2],[50,2],[0,1]].map(([d,p])=>({t:'spring',x:29.6+d/20,m:1,p})),{t:'spring',x:47.4,m:1},{t:'spring',x:50.4,m:1}],
-()=>[{t:'ghost',x:19.6,w:56},{t:'ghost',x:29.4,w:92}],
-()=>[{t:'sand',x:19.6,w:76},{t:'sand',x:29.4,w:112}],
-()=>[{t:'roll',x:21.6,x2:17.4},{t:'roll',x:33,x2:26.4}],
-()=>[{t:'lava',x:19.6,i:0},{t:'lava',x:27,i:0},{t:'lava',x:29.4,i:1},{t:'lava',x:31.8,i:2}],
-p=>[{t:'ice',x:29.5,w:190},p(28.9,-10)],
-()=>[{t:'dragon',x:19.6,n:3},{t:'dragon',x:29.6,n:4}]];
+const FEAT=[0,[17,'順風吹來了！跟著風跑得更快、跳得更遠。'],[2,'洞窟好暗！發光的蘑菇會照亮陷阱。'],[17,'踩到大蘑菇會彈得很高，洞口也能靠它跳過去！'],[17.4,'幽靈地板會消失！等它亮起來再過去。'],[17.4,'小心流沙！一直跳才不會沉下去。'],[17,'前面有滾石！看準時機跳過去。'],[17.4,'地面發亮就是熔岩要噴了，先停下來！'],[29.6,'冰面很滑，停下來會多滑一段！'],[17,'飛龍來了！地上有紅圈的地方會掉火球。']];
+const SCENE=[0,()=>[{t:'wind',x:23.8,w:110},{t:'wind',x:38,w:170}],
+()=>[5.3,13.45,23.6,34.4,37,42.4,60.9,64].map(x=>({t:'glow',x})).concat({t:'spike',x:39.7,w:24}),
+()=>[{t:'pit',x:38,w:168},...[[-50,2],[50,2],[0,1]].map(([d,p])=>({t:'spring',x:38+d/20,m:1,p})),{t:'spring',x:61.6,m:1},{t:'spring',x:66,m:1}],
+()=>[{t:'ghost',x:22.4,w:56},{t:'ghost',x:38,w:92}],
+()=>[{t:'sand',x:22.9,w:76},{t:'sand',x:38,w:112}],
+()=>[{t:'roll',x:25.3,x2:21.4},{t:'roll',x:41.6,x2:35}],
+()=>[{t:'lava',x:23.2,i:0},{t:'lava',x:35,i:0},{t:'lava',x:38,i:1},{t:'lava',x:41,i:2}],
+p=>[{t:'ice',x:38.65,w:190},p(38,-10)],
+()=>[{t:'dragon',x:23.35,n:3},{t:'dragon',x:38,n:4}]];
 const TRAP={ghost:'幽靈地板消失了',sand:'陷進流沙了',roll:'被滾石撞到了',lava:'被熔岩燙到了',dragon:'被飛龍的火球打到了',pit:'掉進落穴了',spike:'踩到尖刺了',rock:'被落石打到了',fire:'被火焰燙到了'};
 function trap(t,v){if(view!=='play'||G.st!=='walk')return;const{a,b}=G.lock,p=a*b;
 if(t==='key'){G.msg=`拿到 ${v} 號鑰匙。大門寫著 ${a} × ? = ${p}。`;beep(880,1175)}
@@ -305,7 +305,7 @@ const takeGold=()=>{S.coins=cap(S.coins+S.mg);S.mw=S.mg=0;save();beep(784,988,13
 const settle=()=>{swapRun();if(S.mw>=MIXN)takeGold()};
 function cleared(){const o=secret();G.s=G.w0===0?3:G.w0<=2?2:1;if(G.mix){S.mx=cap(S.mx+1);S.mw=cap(S.mw+1);G.rec=S.mw>S.mb;S.mb=Math.max(S.mb,S.mw);G.add=20+5*Math.min(10,S.mw-1);S.mg=cap(S.mg+G.add);G.box=openBox();return}S.stars[G.n]=Math.max(S.stars[G.n]|0,G.s);if(!o&&secret())G.sec=1}
 function landed(){if(G.hp>0&&G.stn===1){G.st='cmd';G.log2=`<b class="nc in">${foeName()}暈了！</b>不用答題，再打一下！`;beep(988,784,988,784);return play()}if(G.hp>0){ask();if(G.ice)G.log='怪物結冰了，這題答錯也不扣愛心！';else if(G.curse===CURSE[0])G.log=`詛咒生效，接下來 ${CURSE[0]} 題答對多扣 ${CURSE[1]} 點血！`;if(rage()&&!G.rage){G.rage=1;Stage.rage(G.foe);G.log=`${foeName()}生氣了！接下來每題限時 ${LIM()} 秒！`;beep(196,147,110)}if(G.eye){G.eye=false;useHint()}return play()}const c=G.foe;Stage.kill(c);sfx('kill');G.done.push(c);const v=Math.round(G.n*(c==='h'?5:c==='b'?2:1)*(has(9)?2:1)*(is('p')?1.5:1)*(isGold()?4:1));G.earn+=v;S.coins=cap(S.coins+v);const ex=c==='h'?20:c==='b'?10+4*HARD():3+2*HARD(),up=gain(ex),gold=isGold(),dn=c==='h'?'':c==='b'?(add('b'+G.n)?F[G.n][3]:''):[add('s'+KN())&&NM[KN()],gold&&add('g'+KN())&&gname(KN())].filter(Boolean).join('和'),dt=dn?`圖鑑新增${dn}！`:'';if(c==='b')G.up=(G.up||'')+dt;/* 通關道具只有第 1 到 9 關才有，隨機試煉只給經驗和金幣 */if(c==='h'&&!G.mix&&add('h'+G.n)){G.perk=G.n;if(!S.open&&won9(10))G.all=1}if(c==='b'){G.w0=G.wrong;G.hid=rnd(10)<4}if(c==='b')cleared();if(up){G.up=(G.up||'')+up}save();up?beep(523,659,784,1047,1319):beep(523,659,784);
-timer=setTimeout(()=>{if(c==='h'||c==='b'&&!G.hid)G.end=true;else if(c==='b'){G.st='walk';G.life=hpMax();G.mp=Math.min(mpMax(),G.mp+3);G.msg=`地面震動，${HB(G.n)}出現了！愛心補滿${U()?'':'，MP 恢復 3 點'}。你已經過關，打倒牠還能拿到${G.mix?'更多金幣和經驗值':`「${GEAR[G.n][0]}」`}。每題限時 20 秒！`;Stage.spawn({id:'h',k:'boss',img:'h'+G.n,x:63.5,z:.8,r:2.2,red:1});beep(196,147,110)}else{G.st='walk';G.msg=`打倒了！得到 ${ex} 經驗值和 ${v} 金幣。${up}${dt}`}play()},c==='b'&&G.hid?1000:700)}
+timer=setTimeout(()=>{if(c==='h'||c==='b'&&!G.hid)G.end=true;else if(c==='b'){G.st='walk';G.life=hpMax();G.mp=Math.min(mpMax(),G.mp+3);G.msg=`地面震動，${HB(G.n)}出現了！愛心補滿${U()?'':'，MP 恢復 3 點'}。你已經過關，打倒牠還能拿到${G.mix?'更多金幣和經驗值':`「${GEAR[G.n][0]}」`}。每題限時 20 秒！`;Stage.spawn({id:'h',k:'boss',img:'h'+G.n,x:79.1,z:.8,r:2.2,red:1});beep(196,147,110)}else{G.st='walk';G.msg=`打倒了！得到 ${ex} 經驗值和 ${v} 金幣。${up}${dt}`}play()},c==='b'&&G.hid?1000:700)}
 function key(d){if(G.st!=='ask')return;if(d==='ok'){if(G.inp)answer(+G.inp);return}G.inp=d==='x'?'':d==='b'?G.inp.slice(0,-1):(G.inp==='0'?'':G.inp).concat(d).slice(0,2);$('.box').textContent=G.inp||'?'}
 function answer(v){if(G.st!=='ask')return;const q=G.q,k=q.a+'x'+q.b,inLv=G.mode==='level',chest=G.foe[0]==='c';G.pick=v;G.msg='';
 if(v===ansOf(q)){G.card=card(q.a,q.b);G.ok++;G.combo++;G.top=Math.max(G.top,G.combo);if(S.miss[k]&&--S.miss[k]<1)delete S.miss[k];save();{const u=1+Math.min(6,G.combo-1)*.09;beep(660*u,880*u)}
