@@ -10,7 +10,9 @@ const tone=(t,d,w,f0,f1,v,a=.004)=>{const o=A.createOscillator();o.type=w;o.freq
 const hiss=(t,d,ty,f0,f1,v,a=.003,q=1)=>{const s=A.createBufferSource(),f=A.createBiquadFilter();s.buffer=noise;s.loop=true;f.type=ty;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);s.connect(f).connect(env(t,d,v,a));s.start(t,Math.random()*.8);s.stop(t+d+.02)};
 const S={
  swish(t,p=1){hiss(t,.17,'bandpass',700*p,3400*p,.9,.07,1.4)},
- cut(t,v=1){hiss(t,.1,'highpass',2600,1400,.55*v);tone(t,.2,'square',2350,2200,.07*v);tone(t,.26,'triangle',3480,3300,.12*v);tone(t,.14,'triangle',420,110,.8*v)},
+ // 劍士專用：揮劍要清脆（高、短、亮），砍中有乾淨的金屬「鏘」
+ blade(t,p=1){hiss(t+.05,.1,'bandpass',2600*p,8200*p,1.8,.03,2);hiss(t+.07,.07,'highpass',6500,9000,.5,.02);tone(t+.06,.13,'sine',2900*p,4300*p,.07,.03)},
+ cut(t,v=1){hiss(t,.045,'highpass',5200,3600,.75*v,.001);tone(t,.05,'triangle',900,260,.5*v,.001);[[2637,.3,.2],[3951,.36,.15],[5588,.24,.1],[7040,.15,.06]].forEach(([f,d,a])=>tone(t,d,'sine',f*1.01,f,a*v,.001))},
  stab(t,v=1){hiss(t,.06,'highpass',4200,2400,.5*v);tone(t,.12,'square',3300,2900,.06*v);tone(t,.09,'triangle',560,170,.6*v)},
  draw(t){hiss(t,.2,'bandpass',380,900,.35,.15,5);tone(t,.2,'triangle',170,260,.14,.12)},
  bow(t,v=1){tone(t,.16,'sawtooth',330,140,.22*v);tone(t,.09,'triangle',660,300,.4*v);hiss(t+.01,.19,'bandpass',3600,1500,.5*v,.02,2.5)},
@@ -34,9 +36,9 @@ const S={
 // 每招：[毫秒, 聲音, 參數]；最後一項是命中
 const rep=(n,t,gap,k,v)=>Array.from({length:n},(_,i)=>[t+i*gap,k,typeof v==='function'?v(i):v]);
 const T={
- w:{hit:[[190,'swish'],[340,'cut']],slash:[[170,'swish',.8],[340,'cut',1.25],[350,'thunk',.6]],whirl:[[140,'swish',.9],[290,'cut',.7],[430,'swish',1.1],[620,'cut',1.25]],
-  big:[[140,'swish'],[290,'cut',.8],[340,'swish',1.2],[470,'cut',.8],[540,'swish',.7],[700,'cut',1.3],[700,'boom',.8]],
-  ult:[[20,'rise',.36],[390,'cut',.9],[520,'swish',1.1],[660,'cut',1],[790,'swish',.9],[940,'cut',1.1],[1090,'swish',.6],[1260,'cut',1.4],[1260,'end']]},
+ w:{hit:[[190,'blade'],[340,'cut']],slash:[[170,'blade',.8],[340,'cut',1.25],[350,'thunk',.3]],whirl:[[140,'blade',.9],[290,'cut',.7],[430,'blade',1.1],[620,'cut',1.25]],
+  big:[[140,'blade'],[290,'cut',.8],[340,'blade',1.2],[470,'cut',.8],[540,'blade',.7],[700,'cut',1.3],[700,'boom',.8]],
+  ult:[[20,'rise',.36],[390,'cut',.9],[520,'blade',1.1],[660,'cut',1],[790,'blade',.9],[940,'cut',1.1],[1090,'blade',.6],[1260,'cut',1.4],[1260,'end']]},
  p:{hit:[[230,'swish',1.5],[370,'stab',1.2]],shadow:[[60,'suck'],[290,'stab'],[520,'swish',1.5],[660,'stab',1.4],[720,'stab',1]],steal:[[210,'swish',1.5],[350,'stab'],[430,'coin']],
   big:[...rep(4,180,120,'stab',i=>.7+i*.1),[620,'swish',1.3],[760,'stab',1.5],[760,'boom',.75]],
   ult:[[20,'suck'],...rep(7,200,130,'stab',i=>.7+i*.08),[1120,'swish',1.1],[1270,'stab',1.5],[1270,'end']]},
