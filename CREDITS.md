@@ -5,5 +5,8 @@
 - 武器圖示：Merchant Shade，merchant-shade.itch.io
 - 金幣、星星、愛心、藥水、卷軸小圖：用 Quaternius 的 CC0 模型轉成
 部分圖改過顏色或放大。字型：Noto Sans TC、Noto Serif TC（Google Fonts，SIL OFL）。
+原圖與打包程式在 build/luiz/：pack.py（角色與特效）、bg.py（背景）、map.js（地圖縮圖）。
 
 - 注音讀音：McBopomofo（MIT），https://github.com/openvanilla/McBopomofo
+
+- 五隻寵物與寵物蛋（s/pet1.png 到 s/pet6.png）：自己畫的（build/pets/pets2.py）。
