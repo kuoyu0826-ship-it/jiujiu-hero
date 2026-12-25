@@ -313,6 +313,33 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 @media(max-width:600px){.gift{grid-template-columns:auto minmax(0,1fr)}.gift>button,.gift>a{grid-column:1/3}}
 @media(min-width:960px){.shp .its .cnt{grid-column:3;grid-row:1/3;align-self:center}}
 @media(min-width:960px) and (max-width:1199px){.shp .its .cnt{grid-column:1/3;grid-row:auto}}
+/* ---- 生存模式：破碎城堡 ---- */
+.wv{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;font-size:17px;line-height:1;white-space:nowrap;color:#ffe9b0;text-shadow:0 2px 0 #1a0a20,2px 0 0 #1a0a20,-2px 0 0 #1a0a20,0 -2px 0 #1a0a20;pointer-events:none}@media(max-width:959px){.wv{bottom:40px}}.wv i{display:flex;gap:4px;align-items:center}.wv s{width:9px;height:9px;background:#1a1428;box-shadow:0 0 0 2px #05070d,inset 0 0 0 1px #6a5a86}.wv s.on{background:#ffc83a}.wv s.now{background:#fff;animation:wvn 1s steps(2) infinite}.wv s.bs{width:13px;height:13px;transform:rotate(45deg);margin-left:3px;box-shadow:0 0 0 2px #05070d,inset 0 0 0 2px #e8485a}@keyframes wvn{50%{opacity:.45}}
+.lts{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:none;overflow:hidden}
+.lt{--c:#6ab4ff;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:128px;max-width:190px;padding:10px 12px;background:linear-gradient(#232c4a,#10131f);border:3px solid var(--c);box-shadow:0 0 0 3px #05070d,0 0 26px -2px var(--c);color:#fff;text-align:center;animation:ltin .32s calc(var(--k,0)*.12s) cubic-bezier(.2,1.6,.5,1) backwards}.lt.cp{--c:#6ae08a}.lt.ca{--c:#c88aff}.lt.cg{--c:#ffc83a}
+.lt .ltp{position:relative;z-index:1;height:58px;display:flex;align-items:center;justify-content:center}.lt .ltp img{height:56px;width:auto;image-rendering:pixelated}.lt .ltp .petp{transform:scale(.72);margin:-20px 0}.lt>b{position:relative;z-index:1;font-size:20px;line-height:1.15}.lt small{position:relative;z-index:1;font-size:16px;line-height:1.1;color:var(--c)}.lt .als{position:relative;z-index:1}
+.lt>.ray{display:none}.lt.evo>.ray{display:block;top:39px;width:280px;height:280px;margin:-140px;opacity:.8}.lt.evo{--c:#ffe27a}.lt.evo small{font-size:21px;font-weight:700}.lt.evo .ltp{animation:ltev .9s steps(9) 1}
+@keyframes ltin{0%{transform:translateY(24px) scale(.3);opacity:0}}@keyframes ltev{0%,30%{filter:brightness(0) invert(1);transform:scale(.8)}60%{filter:brightness(3);transform:scale(1.35)}100%{filter:none;transform:none}}
+.fuz{align-items:flex-start;padding-top:12px}.fuz .lt{max-width:260px;animation-duration:.4s}.lt .mg{width:150px}.lt .mg img{position:absolute;left:50%;top:1px;margin-left:-28px}.lt .mg img:nth-child(1){animation:mga .8s ease-in forwards}.lt .mg img:nth-child(2){animation:mgb .8s ease-in forwards}.lt .mg img:nth-child(3){animation:mgc .5s .75s backwards}.lt.evo .mg{animation:none}@keyframes mga{0%{transform:translateX(-52px)}100%{transform:none;opacity:0}}@keyframes mgb{0%{transform:translateX(52px)}100%{transform:none;opacity:0}}@keyframes mgc{0%{transform:scale(2);opacity:0;filter:brightness(4)}}
+.svr{list-style:none;margin:14px auto;padding:0;display:grid;gap:8px;max-width:520px;text-align:left}.svr li{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.35}.svr img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated;flex:none}
+.sbg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 10px}.sbg>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:70px;padding:5px 1px;background:#0c1120;box-shadow:inset 0 0 0 2px #3a4a70}.sbg img{width:34px;height:34px;object-fit:contain;image-rendering:pixelated}.sbg small{font-size:12px;line-height:1.1;text-align:center}.sbg .no{opacity:.5}.sbg em{font-style:normal;font-size:22px}.svb .als b,.lt .als b{width:7px;height:7px}
+.svl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.svl span{position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#0c1120;box-shadow:inset 0 0 0 2px #6a5a86;overflow:hidden}.svl img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated}.svl .petp{transform:scale(.5)}.svl b{position:absolute;right:3px;bottom:1px;font-size:16px;color:#ffe27a;text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000}
+@media(prefers-reduced-motion:reduce){.lt,.lt *,.wv s{animation:none!important}.lt .mg img:nth-child(-n+2){opacity:0}}
+.svb>.win{max-height:calc(100dvh - 12px);overflow:auto;box-sizing:border-box}@media(max-width:380px){.svr li{font-size:16px}}
+@media(max-height:760px){.svb>.win{padding-block:10px}.svb h3{font-size:17px;margin:0}.svb p{margin:3px 0;font-size:15px}.sbg{margin:3px 0 5px}.sbg>div{min-height:50px;padding:3px 1px}.sbg small{display:none}.sbg img{width:30px;height:30px}.svb .sks{margin:3px 0}.svb .sks button{min-height:46px;height:46px}.svb .go{min-height:42px;padding-block:4px}}
+@media(max-height:430px){.svb h3{font-size:15px}.sbg>div{min-height:40px}.sbg img{width:24px;height:24px}.svb p{font-size:14px;line-height:1.2}.svb .sks button{min-height:38px;height:38px}}
+@media(max-height:500px) and (max-width:959px) and (orientation:landscape){.svb .win{display:grid;grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;gap:2px;max-width:420px;padding:6px 14px}.svb #drok{grid-row:auto;grid-column:auto}}
+.sbg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.svp .svn{display:flex;align-items:center;gap:12px}.svp .svn img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:none}.svp .svn p{margin:0}.svp .svo{display:flex;justify-content:flex-start;align-items:center;gap:12px;width:100%;min-height:62px;padding:5px 12px;text-align:left}.svp .svo img{width:46px;height:46px;object-fit:contain;image-rendering:pixelated;flex:none}.svp .svo span{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:18px;line-height:1.2}.svp .svo .als{margin:0}.svp .svo small{width:100%;font-size:15px}.svp .up{color:#ffe27a}.svp .dn{color:#ffb0a0}
+@media(max-height:760px){.svp .svo{min-height:52px;padding-block:3px}.svp .svo img{width:38px;height:38px}.svp .svn img{width:46px;height:46px}}
+@media(max-height:500px) and (max-width:959px) and (orientation:landscape){.svp .win{max-width:560px}.svp .svo{min-height:44px}.svp .svo img{width:30px;height:30px}}
+.clr{flex-direction:column;gap:6px}.clr>.ray{display:block;top:50%;left:50%;width:420px;height:420px;margin:-210px;opacity:.7}.clr>b{position:relative;font-size:clamp(46px,12vw,76px);line-height:1;color:#ffe27a;text-shadow:0 4px 0 #7a3a10,3px 0 0 #1a0a20,-3px 0 0 #1a0a20,0 -3px 0 #1a0a20,0 8px 0 #1a0a20;animation:ltin .5s cubic-bezier(.2,1.6,.5,1) backwards}.clr>small{position:relative;font-size:21px;color:#fff;text-shadow:0 2px 0 #1a0a20,2px 0 0 #1a0a20,-2px 0 0 #1a0a20,0 -2px 0 #1a0a20}.svc .win{text-align:center}.svc .win button{width:100%;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.clr>*{animation:none!important}}
+/* 小螢幕：開始和結束畫面的按鈕都要看得到 */
+@media(max-height:600px){.svr{gap:4px;margin:6px auto}.svr li{font-size:15px;line-height:1.25;gap:9px}.svr img{width:26px;height:26px}.svl{gap:5px;margin:4px 0}.svl span{width:40px;height:40px}.svl img{width:28px;height:28px}.svl b{font-size:14px}}
+@media(max-height:500px) and (max-width:959px){.play.end:has(.svr)>.nb{display:none}}
+@media(max-height:500px) and (max-width:959px){.zy .svr{gap:0;margin:2px auto}.zy .svr li{font-size:13px;line-height:1.5}.zy .svr img{width:22px;height:22px}}
+@media(max-height:500px) and (max-width:959px){.zy .play.end:has(.svr) h2{font-size:18px}.zy .play.end:has(.svr) p{line-height:1.4;font-size:14px}.zy .svr li{line-height:1.3}.zy .play.end:has(.svr){gap:3px}}
 </style></head><body>
 <nav aria-label="主選單"><div class="wrap"><a class="a home" href="#home">九九勇者</a><a class="a" href="#table">乘法表</a><a class="a" href="#review">錯題</a><a class="a" href="#bag">背包</a><a class="a" href="#dex">圖鑑</a><button id="snd" aria-pressed="true">音效開</button><button id="zy" aria-pressed="true">注音開</button></div></nav>
 <main id="app"></main>
@@ -321,8 +348,9 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 <script src="g.js?v=d3212a5f"></script>
 <script src="art.js?v=56400173"></script>
 <script src="rogue-art.js?v=7fba07e5"></script>
+<script src="castle.js?v=8eacd6e8"></script>
 <script src="pet-armor.js?v=22af02d2"></script>
-<script src="stage.js?v=404fda01"></script>
-<script src="zy.js?v=cbf3d2c7"></script>
-<script src="sfx.js?v=812cf42b"></script><script src="game.js?v=6b155f76"></script>
+<script src="stage.js?v=bfc47d9e"></script>
+<script src="zy.js?v=1b4c2d56"></script>
+<script src="sfx.js?v=812cf42b"></script><script src="game.js?v=488979af"></script>
 </body></html>
