@@ -58,6 +58,8 @@ const T={
   ult:[[20,'dark',1.2],[330,'dark',.9],[550,'grim',1],[800,'rise',.44],[1250,'grim',1.3],[1250,'end']],
   ult2:[[20,'dark',1.2],[420,'grim',1],[720,'dark',.9],[1050,'grim',1.1],[1200,'dark',1.3],[1690,'swish',.6],[1730,'grim',1],[1980,'swish',.6],[2080,'grim',1.3],[2080,'end']]},
  thunder:[[60,'rise',.3],[430,'bolt',1.3],[440,'boom',.9]],clone:[[60,'swish',.9],[260,'stab',1]],glass:[[0,'rise',.5],[500,'suck',.8],[900,'heal',.7]],phoenix:[[0,'flame'],[260,'rise',.6],[700,'heal',1]],morph:[[0,'rise',.7],[520,'clang'],[560,'bolt',1],[900,'burst',1.2],[1000,'heal',1]],god:[[0,'rise',.6],[250,'flame'],[900,'swish',1],[1240,'bolt',1.3],[1250,'end']],reflect:[[60,'clang'],[330,'burst',1.1]],
+ // 鎧甲連擊（stage.js 的 link）：1 龜 2 鴞 3 狐 4 鹿 5 龍
+ pet1:[[0,'rise',.4],[330,'swish',.8],[480,'swish',1],[620,'fall'],[800,'clang'],[800,'boom',1.1]],pet2:[[0,'swish',1.4],...rep(5,420,90,'bow',.6),...rep(5,570,90,'thunk',.6),[900,'swish',1.2],[1020,'cut',1.2],[1020,'ring']],pet3:[[0,'cast',.8],...rep(3,340,150,'swish',1.5),...rep(3,430,150,'cut',.8),[850,'suck'],[1000,'burst',1.2],[1000,'boom',.8]],pet4:[[0,'swish',.8],[400,'swish',.6],[620,'thunk',1.3],[640,'rise',.34],[1020,'boom',1.2],[1020,'ring']],pet5:[[0,'dark',.7],[180,'suck'],[450,'flame'],[620,'flame'],[790,'flame'],[1000,'boom',1.3],[1000,'burst',1]],
  guard:[[260,'swish',.6],[420,'clang']],hurt:[[260,'swish',.6],[420,'ouch']],kill:[[0,'suck'],[60,'burst',.5]]};
 return{T,play(ac,job,k,{crit,still}={}){setup(ac);const l=T[k==='crit'?job:'']?.hit||T[job]?.[k]||(Array.isArray(T[k])&&T[k]);if(!l)return;const t0=ac.currentTime+.01,end=l.reduce((m,e)=>Math.max(m,e[0]),0);
  if(still)return S[l[l.length-1][1]](t0,l[l.length-1][2]);
