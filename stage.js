@@ -502,6 +502,9 @@ function hazards(dt,x0){const h0=hero;if(feat&&h0.x>feat*U){feat=0;hzCb?.('feat'
   else if(h.t==='fire'){if(ad<11&&h0.y>-58&&jet(h)>.6)ouch('fire',d)}
   else if(h.t==='rock'){if((h.at==null||clock-h.at>2.6)&&ad<54){h.at=clock;h.hit=0}const p=h.at==null?-1:clock-h.at;if(p>.95&&!h.hit){h.hit=1;shake=Math.max(shake,3);bits(h.x,-6,['#a8927a','#7e6854','#d4c0a4'],20,1.1)}if(p>.86&&p<1.02&&ad<16&&h0.y>-34)ouch('rock',d)}
   else if(h.t==='spring'&&ad<(h.p?26:h.m?18:13)&&h0.y>-14&&h0.vy>0){h.at=clock;h0.y=-14;h0.vy=-345;air2=false;bits(h.x,-10,h.m?['#ff9a8a','#fff'] :['#ffe27a','#fff'],10,.8);hzCb?.('spring')}}}
+// 開戰會後退一段，站的位置可能剛好在落穴或陷阱上，打完就掉下去（使用者 2026-12-25 14:08）。往右移到最近的空地，怪物一起移
+const hzW=h=>({pit:h.w/2,ghost:h.w/2,sand:h.w/2,spike:h.w/2+4,lava:14,fire:14,rock:20,spring:14,dragon:((h.n||1)-1)*22+14})[h.t];
+function safeX(X){for(let k=0,ok=0;k<9&&!ok;k++){ok=1;for(const h of hz){const w=hzW(h),l=h.t==='roll'?Math.min(h.x,h.x2)-16:h.x-w,r=h.t==='roll'?Math.max(h.x,h.x2)+16:h.x+w;if(r>l&&X>l-10&&X<r+10){X=r+10;ok=0}}}return X}
 // 掉進洞裡：落下去，再回到洞口前
 function falling(dt){hero.y+=fallP.vy*dt;fallP.vy+=700*dt;play(hero,'fall');if(hero.y>110){const{h,d}=fallP;fallP=null;hero.x=h.x+d*(h.w/2+16);hero.y=0;hero.vy=0;hero.f=-d;inv=0;ouch(h.t);hero.vy=0;hero.y=0;snapCam=false}}
 // ---- 建場景 ----
@@ -917,7 +920,7 @@ const api={ready:true,armor:fuse,get armed(){return arm},SEG,art,relics(l,r,v){r
  mark(o){const m=foe();if(m&&!STILL&&mode==='battle'){if(mk.ice&&!o.ice)bits(m.x,-22,['#c8f0ff','#7fd0ff','#ffffff'],26,1.2);if(o.ice&&!mk.ice){o.t0=clock;bits(m.x,-10,['#c8f0ff','#ffffff'],12,.8)}else o.t0=mk.t0;if(o.stun&&!mk.stun)bits(m.x,-Math.min(70,fw(m).h),['#ffe45a','#fff'],12,.7);if(o.curse>(mk.curse|0))floatUp(m.x,-10,'#b45aff',10)}mk=o},
  hex(){const m=foe();if(!m||STILL)return;m.flash=.12;m.fc='#b45aff';bits(m.x,-24,['#d89aff','#7a2ac8'],14,.9)},
  mount(h){host=h;h.appendChild(cv);size();draw()},
- mode(m,id){if(m!=='battle'||id!==foeId)mk={};const was=mode,old=ents[foeId];mode=m;foeId=id??null;frozen=false;tgt=null;if(!hero)return;hero.y=hero.vy=0;if(m==='battle'&&foe()){const e=foe();e.f=-1;if(was!=='battle'||e.hx==null){e.hx=e.x;hero.x=e.x-gap();hero.f=1;play(hero,'idle');play(e,'idle');camB=was==='walk'&&!snapCam?camx:null;if(camB==null)snapCam=true;}}else if(m!=='battle')camB=null;if(m==='end'){hero.f=1;play(hero,'idle');busyT=.3;snapCam=true;for(const i in ents)if(ents[i].k!=='coin')delete ents[i]}if(was==='battle'&&m==='walk'){hero.f=1;play(hero,'idle');}},
+ mode(m,id){if(m!=='battle'||id!==foeId)mk={};const was=mode,old=ents[foeId];mode=m;foeId=id??null;frozen=false;tgt=null;if(!hero)return;hero.y=hero.vy=0;if(m==='battle'&&foe()){const e=foe();e.f=-1;if(was!=='battle'||e.hx==null){const X0=e.x-gap();hero.x=safeX(X0);e.x+=hero.x-X0;e.hx=e.x;hero.f=1;play(hero,'idle');play(e,'idle');camB=was==='walk'&&!snapCam?camx:null;if(camB==null)snapCam=true;}}else if(m!=='battle')camB=null;if(m==='end'){hero.f=1;play(hero,'idle');busyT=.3;snapCam=true;for(const i in ents)if(ents[i].k!=='coin')delete ents[i]}if(was==='battle'&&m==='walk'){hero.f=1;play(hero,'idle');}},
  hero(j,md='ok'){mood=md;if(j!==job){job=j;if(hero){dress();hero.a='idle';hero.t=0}}else dress();load('s/'+j+skin(j)+'2')},set skin(f){skin=f},burst:v=>{bst=v},blade(v,q){if(!v&&fwBusy>clock)return 0;return fwGo(v,q)},get fused(){return fwOn},act:act2,kill,form(v){power=!!v;wane=null;dress()},
  // 變身時間用完：恢復原樣並播放光點飄散
  wear(){if(!power)return;if(hero&&!STILL)wane={k:hero.k,s:clock,n:0,c:GLOW(hero.k)||HALO[job]};power=false;dress()},
