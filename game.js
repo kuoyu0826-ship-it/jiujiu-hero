@@ -349,10 +349,10 @@ const mk=(a,b,t)=>({a,b,t,o:t==='key'?null:opts(a,b,t)}),ansOf=q=>q.t==='gap'?q.
 // k、m 都是能量塊（stage.js 的種類名稱沿用 coin）
 const KIND={k:'coin',s:'slime',c:'chest',b:'boss',m:'coin'};
 // 使用者 2026-12-25「改成5隻小怪1王」（隨機試煉「一起改」）：加長兩段放第 3、第 5 隻，SX 把舊位置換成新位置
-const SL=['s0','s1','s2','s3','s4'],SX=x=>x>62?x+7.4:x>43.2?x+3.2:x,BX=SX(78.6),LEN=SX(79.6),/* 使用者要求裝置之間要有空地、不要重疊：任兩個裝置的邊緣至少隔 1 格（檢查：build/tests/lay.js）。頭目在 86（BX）：開戰會後退將近 5 格，所以 76.4 到頭目之間不放機關和魔物 */co=(id,x,h)=>({id,k:'coin',img:'coin',x:SX(x),z:0,r:1,h}),things=n=>[...Object.keys(G.eggs||{}).map(id=>({id,k:'chest',img:'pet6',x:id==='ce1'?4.9:SX(60.6),z:0,r:1.1})),co('m0',.8),co('m1',1.8),co('m2',2.8),co('m6',4.9,66),co('m3',31),co('m4',31.8),co('m5',32.6),co('m7',n===3?62.7:61.3,n===3?110:66),co('m8',66,n===3?110:66),...[8,28.4,45.1,60.8,67.15].map((x,i)=>({id:'s'+i,k:'slime',img:'s'+n,x,z:0,r:1.5,roam:1})),/* 大能量塊：一般跳躍就拿得到（最高約 85），兩顆一次跳躍可以一起拿；第 3 關靠蘑菇跳，放高一點 */{...co('k0',21.4,n===3?88:62),gem:1,r:1.1},{...co('k1',19.4,n===3?104:62),gem:1,r:1.1},{id:'c0',k:'chest',img:'chest',x:11.5,z:0,r:1.3},{id:'c1',k:'chest',img:'chest',x:SX(54.6),z:0,r:1.3},{id:G.hid?'h':'b',k:'boss',img:'b'+n,x:BX,z:.8,r:2.2}];
+const SL=['s0','s1','s2','s3','s4'],SX=x=>x>62?x+7.4:x>43.2?x+3.2:x,BX=SX(78.6),LEN=SX(79.6),/* 使用者要求裝置之間要有空地、不要重疊：任兩個裝置的邊緣至少隔 1 格（檢查：build/tests/lay.js）。頭目在 86（BX）：開戰會後退將近 5 格，所以 76.4 到頭目之間不放機關和魔物 */co=(id,x,h)=>({id,k:'coin',img:'coin',x:SX(x),z:0,r:1,h}),at=(z,f)=>G.fac?.some(q=>q.z===z&&f(q)),things=n=>(G.fac??=facs(n))&&[...Object.keys(G.eggs||{}).map(id=>({id,k:'chest',img:'pet6',x:id==='ce1'?4.9:SX(60.6),z:0,r:1.1})),co('m0',.8),co('m1',1.8),co('m2',2.8),co('m6',4.9,66),/* 這一段有設施時，能量塊往上移，不要疊在一起 */...[31,31.8,32.6].map((x,i)=>co('m'+(3+i),x,at('b',q=>q.t==='dash')?36:0)),co('m7',n===3?62.7:61.3,n===3?110:66),co('m8',at('e',q=>q.t!=='dash')?63.9:66,n===3?110:at('e',q=>q.t!=='dash')?0:66),...[8,28.4,45.1,60.8,67.15].map((x,i)=>({id:'s'+i,k:'slime',img:'s'+n,x,z:0,r:1.5,roam:1})),/* 大能量塊：一般跳躍就拿得到（最高約 85），兩顆一次跳躍可以一起拿；第 3 關靠蘑菇跳，放高一點 */{...co('k0',at('m',q=>q.t==='gate')?21.1:21.4,n===3?88:62),gem:1,r:1.1},{...co('k1',19.4,n===3?104:62),gem:1,r:1.1},{id:'c0',k:'chest',img:'chest',x:11.5,z:0,r:1.3},{id:'c1',k:'chest',img:'chest',x:SX(54.6),z:0,r:1.3},{id:G.hid?'h':'b',k:'boss',img:'b'+n,x:BX,z:.8,r:2.2}];
 // 地圖機關：越後面的關卡越多。大門上是乘法題，三把鑰匙各有一個號碼，帶對的那把才打得開
-const traps=n=>{const a=G.mix?1+rnd(9):n,b=2+rnd(8),ks=mix([b,...mix([b-2,b-1,b+1,b+2].filter(v=>v>0&&v<10)).slice(0,2)]),pit=(x,p=0)=>({t:'pit',x,w:32+n*2+p});G.lock={a,b};
-return{lair:SX(70.8),feat:FEAT[n][0],hz:[pit(15.5),/* 使用者 2026-12-25「關卡彈簧拿掉，不有趣」：只留第 3 關的彈跳蘑菇 */n===3&&{t:'spring',x:19,m:1},...SCENE[n](pit),n>6&&n<9&&pit(63.4,-4),n>4&&{t:'spike',x:68.1,w:24}].filter(h=>h&&!(h.t==='glow'&&(G.eggs?.ce1&&h.x<6||G.eggs?.ce2&&h.x>60&&h.x<62))).map(h=>h.t==='ice'?h:{...h,x:SX(h.x),...(h.x2&&{x2:SX(h.x2)})}),keys:ks.map((v,i)=>({x:SX([44.7,46.7,48.7][i]),h:70,v})),door:{g:G.mix?'D':'ACB'[(n-1)/3|0],x:SX(51.6),k:b,text:`${a}×?=${a*b}`,done:`${a}×${b}=${a*b}`}}};
+const traps=n=>{G.fac??=facs(n);const a=G.mix?1+rnd(9):n,b=2+rnd(8),ks=mix([b,...mix([b-2,b-1,b+1,b+2].filter(v=>v>0&&v<10)).slice(0,2)]),pit=(x,p=0)=>({t:'pit',x,w:32+n*2+p});G.lock={a,b};
+return{lair:SX(70.8),feat:FEAT[n][0],fac:G.fac,hz:[pit(15.5),/* 使用者 2026-12-25「關卡彈簧拿掉，不有趣」：只留第 3 關的彈跳蘑菇 */n===3&&{t:'spring',x:19,m:1},...SCENE[n](pit),n>6&&n<9&&pit(63.4,-4),n>4&&{t:'spike',x:68.1,w:24}].filter(h=>h&&!(h.t==='glow'&&(G.eggs?.ce1&&h.x<6||G.eggs?.ce2&&h.x>60&&h.x<62))).map(h=>h.t==='ice'?h:{...h,x:SX(h.x),...(h.x2&&{x2:SX(h.x2)})}),keys:ks.map((v,i)=>({x:SX([44.7,46.7,48.7][i]),h:70,v})),door:{g:G.mix?'D':'ACB'[(n-1)/3|0],x:SX(51.6),k:b,text:`${a}×?=${a*b}`,done:`${a}×${b}=${a*b}`}}};
 // 場景特色（使用者 2026-12-24「直接做」）：每關一種，取代原本的落石、噴火和第二個落穴。畫法和碰撞在 stage.js。FEAT 是 [開始說明的位置, 說明]
 const FEAT=[0,[17,'順風吹來了！跟著風跑得更快、跳得更遠。'],[2,'洞窟好暗！發光的蘑菇會照亮陷阱。'],[17,'踩到大蘑菇會彈得很高，洞口也能靠它跳過去！'],[17.4,'幽靈地板會消失！等它亮起來再過去。'],[17.4,'小心流沙！一直跳才不會沉下去。'],[17,'前面有滾石！看準時機跳過去。'],[17.4,'地面發亮就是熔岩要噴了，先停下來！'],[2,'整關都是冰面！停下來會多滑一段，早點放手。'],[17,'飛龍來了！地上有紅圈的地方會掉火球。']];
 const SCENE=[0,()=>[{t:'wind',x:23.8,w:110},{t:'wind',x:38,w:170}],
@@ -364,6 +364,12 @@ const SCENE=[0,()=>[{t:'wind',x:23.8,w:110},{t:'wind',x:38,w:170}],
 ()=>[{t:'lava',x:23.2,i:0},{t:'lava',x:35,i:0},{t:'lava',x:38,i:1},{t:'lava',x:41,i:2}],
 p=>[{t:'ice',x:45,w:2120},p(38,-10)],
 ()=>[{t:'dragon',x:23.35,n:3},{t:'dragon',x:38,n:4}]];
+// 隨機設施（使用者 2026-12-25「都加，散落各關隨機出現」）：第 1～9 關每次進關隨機 1～2 個，三種各最多 1 個，隨機試煉和生存模式沒有。
+// 每種可以放的位置 [哪一段, x, 不能放的關卡]，都避開落穴、陷阱、魔物、寶箱、鑰匙；同一段只放 1 個。改地圖後要重跑 build/fac/lay.js
+const FACS={dash:[['m',18.4,[3,4]],['b',31.3,[]],['e',70.3,[2,3,7,8]]],brick:[['a',2.4,[]],['m',24.9,[4,5,6,7,8,9]],['b',31.8,[3,4]],['e',71.3,[3,7,8]]],gate:[['a',1.8,[]],['m',24.3,[4,5,6,7,9]],['b',32.5,[3,4,5,6,7,9]],['e',71.3,[3,7,8]]]};
+function facs(n){if(G.mix)return[];const o=[],k=1+rnd(2);for(const t of mix(Object.keys(FACS))){if(o.length>=k)break;const l=FACS[t].filter(([z,,no])=>!no.includes(n)&&!o.some(q=>q.z===z));if(!l.length)continue;const[z,x]=l[rnd(l.length)],q={t,z,x};
+if(t==='brick')q.c=mix(['e','e',rnd(10)<3?'i':'e']);/* i 道具、e 能量塊 */
+if(t==='gate'){q.a=n;q.b=2+rnd(8);const p=n*q.b,w=mix([n*(q.b-1),n*(q.b+1),n>1?p+1:p+2,p+10].filter(v=>v>0&&v<100&&v!==p))[0];q.v=mix([p,w])}o.push(q)}return o}
 const TRAP={ghost:'幽靈地板消失了',sand:'陷進流沙了',roll:'被滾石撞到了',lava:'被熔岩燙到了',dragon:'被飛龍的火球打到了',pit:'掉進落穴了',spike:'踩到尖刺了',rock:'被落石打到了',fire:'被火焰燙到了'};
 function trap(t,v){if(view!=='play'||G.st!=='walk')return;const{a,b}=G.lock,p=a*b;
 if(t==='key'){G.msg=`拿到 ${v} 號鑰匙。大門寫著 ${a} × ? = ${p}。`;beep(880,1175)}
@@ -371,6 +377,16 @@ else if(t==='open'){const m=card(a,b),hl=G.life<hpMax();if(hl){G.life++;const h=
 else if(t==='locked'){G.msg=v?`${a} × ${v} = ${a*v}，不是 ${p}。換一把鑰匙試試！`:`大門寫著 ${a} × ? = ${p}，帶正確號碼的鑰匙來開門。`;beep(240,180)}
 else if(t==='feat')G.msg=FEAT[G.n][1];
 else if(t==='spring'){beep(392,659,988);return}
+else if(t==='hint')G.msg=v.t==='dash'?petOn()?`踩上衝刺板，${PETS[petOn()][0]}會載著你往前衝！`:'踩上衝刺板，看看是誰來載你！':v.t==='brick'?'跳起來頂破磚塊，裡面有好東西！':`乘法傳送門！${v.a} × ${v.b} = ？跳進答案正確的門。`;
+else if(t==='dash'){v&&(G.fac.find(q=>q.t==='dash').u=1);G.msg=v.m?'神秘寵物載著你往前衝！牠是誰呢？':`${PETS[v.n][0]}變大了，載著你往前衝！`;G.dm=G.msg;beep(392,523,659,784,1047)}
+else if(t==='dashsay')G.msg=G.dm;
+else if(t==='smash'){beep(180,120);return}
+else if(t==='dashend'){G.msg=v?'神秘寵物不見了！孵出寵物蛋，就有自己的寵物。':`${PETS[petOn()]?.[0]||'寵物'}好厲害，一下子就衝過來了！`;beep(784,1047)}
+else if(t==='brick'){v.q.src.u=1;if(v.c==='i'){/* 皇冠只加倍寶箱，磚塊固定 1 個 */const it=openN(has(9)?.5:1);if(it){save();G.msg=`磚塊裡有道具：${it}！`}else{addE(1);G.msg='磚塊裡有 1 顆能量塊！'}beep(784,988,1319)}else{addE(1);G.msg='磚塊裡有 1 顆能量塊！';beep(330,988)}}
+else if(t==='gateok'){v.src.u=1;const m=card(v.a,v.b);save();G.msg=`${v.a} × ${v.b} = ${v.a*v.b}，答對了！${m}`;beep(523,659,784,1047)}
+else if(t==='gateno'){v.src.u=1;G.msg=`${v.a} × ${v.b} = ${v.a*v.b}，傳送門關上了。沒關係，繼續往前走！`;beep(240,180)}
+else if(t==='room'){G.msg='能量塊小房間！全部拿走，再走進右邊的傳送門。';beep(988,1319)}
+else if(t==='roomend'){G.msg='回到原來的路上，繼續前進！';beep(1047,784)}
 else if(t==='see'){if(!G.hid)return;king();/* 停一下，讓人看清楚變身 */const g=G;Stage.freeze(true);setTimeout(()=>{if(G===g&&!$('.sure'))Stage.freeze(false)},1500)}
 else if(t==='lair'){G.msg=`前面就是${bossN()}的地盤，小心！${slimes()?`先打倒剩下的 ${slimes()} 隻魔物。`:''}`;beep(196,165,131)}
 else{const bk=block();if(bk)G.msg=`${TRAP[t]}，${bk}擋下來了！`;else{G.life--;G.msg=`${TRAP[t]}，少 1 顆愛心。`;if(!revive()&&G.life<1){/* 愛心扣完：讓受傷動作播一下，再顯示失敗 */G.st='out';G.by=TRAP[t];G.msg=`${TRAP[t]}，愛心用完了！`;Stage.move(0);timer=setTimeout(()=>{shut();G.end=true;play()},1100)}}beep(200,150);const h=$('.hud .hearts');if(h)h.outerHTML=hearts()}walkText()}
@@ -399,6 +415,7 @@ const KN=()=>G.mon?.[G.foe]||G.n,/* 難度：血量照關卡固定往上（SHP �
 function touch(id,stomp){if(view!=='play'||G.st!=='walk')return;const c=id[0];
 /* 每顆能量塊＝關卡數字，邊撿邊看乘法；9 顆全撿到多送 1 顆，大能量塊算 2 顆 */const pt=()=>petOn()?G.en>=ENX?'能量滿了，快用合體攻擊！':'':'孵出寵物，就能用能量放合體攻擊！';
 if(c==='m'){G.done.push(id);G.got++;const all=G.got===9;addE(all?2:1);Stage.kill(id,true);all?beep(784,988,1319,1568):beep(988,1319);G.msg=`每顆能量 ${G.n} 點，撿了 ${G.got} 顆：${G.n} × ${G.got} = ${G.n*G.got}。${all?'全部收集，多送 1 顆！':pt()}`;walkText();return}
+if(c==='r'){addE(1);Stage.kill(id,true);beep(988,1319);G.msg='拿到 1 顆能量塊！';walkText();return}
 if(c==='k'){G.done.push(id);addE(2);Stage.kill(id,true);beep(880,1175,1760);G.msg=`拿到大能量塊，一次得到 2 顆！${pt()}`;walkText();return}
 if(id==='h')king();if((id==='b'||id==='h')&&slimes()){G.msg=`${bossN()}被 ${slimes()} 隻魔物保護著，往回走打倒牠們。`;beep(200);walkText();return false}
 G.foe=id;G.ice=G.curse=0;const sm=stomp&&c!=='c';const sd=2+ATK();G.hp=Math.max(1,mx()-(sm?sd:0)-(hasB(8)&&c!=='c'?3:0));G.fresh=true;G.log=isEgg(id)?'發現寵物蛋！5 秒內答對就能孵化，只有一次機會！':c==='c'?'上了乘法鎖的寶箱，只有一次機會！':`${sm?`踩頭先攻！${foeName()}受到 ${sd} 點傷害。`:`${foeName()}出現了！`}${isGold()?'打倒牠能拿到黃金寶箱！':id==='h'&&!G.mix&&!got9(G.n)?`打倒牠能拿到「${GEAR[G.n][0]}」！`:''}`;ask();/* 上一隻被鷹眼打倒時，提示留到這一隻的第一題 */if(G.eye&&c!=='c'){G.eye=false;useHint()}sm?beep(262,523,784):beep(392,523);play()}
