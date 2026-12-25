@@ -8,11 +8,23 @@ const env=(t,d,v,a)=>{const g=A.createGain();g.gain.setValueAtTime(.0001,t);g.ga
 // 音：從 f0 滑到 f1；雜訊：經過濾波，中心頻率從 f0 滑到 f1
 const tone=(t,d,w,f0,f1,v,a=.004)=>{const o=A.createOscillator();o.type=w;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);o.connect(env(t,d,v,a));o.start(t);o.stop(t+d+.02)};
 const hiss=(t,d,ty,f0,f1,v,a=.003,q=1)=>{const s=A.createBufferSource(),f=A.createBiquadFilter();s.buffer=noise;s.loop=true;f.type=ty;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);s.connect(f).connect(env(t,d,v,a));s.start(t,Math.random()*.8);s.stop(t+d+.02)};
+// 劍士的攻擊聲：每一種是 [揮劍, 砍中]。使用者 2026-12-25 選 4（能量劍），其他留在檢核頁比較
+let swN=4;const metal=(t,v,L)=>L.forEach(([f,d,a])=>tone(t,d,'triangle',f*1.03,f*.97,a*v,.001));
+const SW=[
+ [(t,p)=>{hiss(t+.05,.1,'bandpass',2600*p,8200*p,1.8,.03,2);hiss(t+.07,.07,'highpass',6500,9000,.5,.02);tone(t+.06,.13,'sine',2900*p,4300*p,.07,.03)},(t,v)=>{hiss(t,.045,'highpass',5200,3600,.75*v,.001);tone(t,.05,'triangle',900,260,.5*v,.001);[[2637,.3,.2],[3951,.36,.15],[5588,.24,.1],[7040,.15,.06]].forEach(([f,d,a])=>tone(t,d,'sine',f*1.01,f,a*v,.001))}],
+ // 1 俐落砍擊：短促的「唰」，砍中有厚度
+ [(t,p)=>{hiss(t+.03,.12,'bandpass',1500*p,6200*p,1.5,.05,1.3)},(t,v)=>{hiss(t,.1,'bandpass',5200,1300,1.2*v,.002,.8);tone(t,.11,'triangle',620,130,.8*v,.002);tone(t,.05,'square',900,240,.14*v,.001);metal(t+.004,v,[[2210,.13,.12],[3470,.1,.08],[5130,.07,.05]])}],
+ // 2 重劍：低沉的「呼」，砍中很重
+ [(t,p)=>{hiss(t-.03,.2,'bandpass',320*p,1700*p,1.7,.11,1.1);tone(t-.03,.2,'triangle',110*p,230*p,.2,.1)},(t,v)=>{hiss(t,.16,'bandpass',3000,500,1.2*v,.002,.7);tone(t,.2,'triangle',430,75,.95*v,.002);tone(t,.09,'square',520,120,.16*v,.001)}],
+ // 3 武士刀：很快的「咻」，砍中「鏘」一聲，尾音短
+ [(t,p)=>{hiss(t+.07,.08,'bandpass',3800*p,9500*p,1.9,.03,2.2)},(t,v)=>{hiss(t,.06,'bandpass',7600,2800,1.5*v,.001,.9);tone(t,.06,'triangle',980,260,.55*v,.001);metal(t,v,[[2930,.24,.2],[4310,.2,.14],[6870,.12,.08]])}],
+ // 4 能量劍：「嗡」一聲揮過去，砍中有電光聲
+ [(t,p)=>{const d=.2;tone(t-.03,d,'sawtooth',170*p,390*p,.42,.08);tone(t-.03,d,'sawtooth',174*p,402*p,.42,.08);hiss(t-.03,d,'bandpass',700*p,2300*p,1.3,.1,1.6)},(t,v)=>{tone(t,.16,'sawtooth',1900,170,.26*v,.001);tone(t,.12,'square',2600,420,.09*v,.001);hiss(t,.12,'bandpass',4600,1200,1.1*v,.001,.8);tone(t,.12,'triangle',560,120,.6*v,.002)}]];
 const S={
  swish(t,p=1){hiss(t,.17,'bandpass',700*p,3400*p,.9,.07,1.4)},
  // 劍士專用：揮劍要清脆（高、短、亮），砍中有乾淨的金屬「鏘」
- blade(t,p=1){hiss(t+.05,.1,'bandpass',2600*p,8200*p,1.8,.03,2);hiss(t+.07,.07,'highpass',6500,9000,.5,.02);tone(t+.06,.13,'sine',2900*p,4300*p,.07,.03)},
- cut(t,v=1){hiss(t,.045,'highpass',5200,3600,.75*v,.001);tone(t,.05,'triangle',900,260,.5*v,.001);[[2637,.3,.2],[3951,.36,.15],[5588,.24,.1],[7040,.15,.06]].forEach(([f,d,a])=>tone(t,d,'sine',f*1.01,f,a*v,.001))},
+ blade(t,p=1){SW[swN][0](t,p)},
+ cut(t,v=1){SW[swN][1](t,v)},
  stab(t,v=1){hiss(t,.06,'highpass',4200,2400,.5*v);tone(t,.12,'square',3300,2900,.06*v);tone(t,.09,'triangle',560,170,.6*v)},
  draw(t){hiss(t,.2,'bandpass',380,900,.35,.15,5);tone(t,.2,'triangle',170,260,.14,.12)},
  bow(t,v=1){tone(t,.16,'sawtooth',330,140,.22*v);tone(t,.09,'triangle',660,300,.4*v);hiss(t+.01,.19,'bandpass',3600,1500,.5*v,.02,2.5)},
@@ -61,7 +73,11 @@ const T={
  // 鎧甲連擊（stage.js 的 link）：1 龜 2 鴞 3 狐 4 鹿 5 龍
  pet1:[[0,'rise',.4],[330,'swish',.8],[480,'swish',1],[620,'fall'],[800,'clang'],[800,'boom',1.1]],pet2:[[0,'swish',1.4],...rep(5,420,90,'bow',.6),...rep(5,570,90,'thunk',.6),[900,'swish',1.2],[1020,'cut',1.2],[1020,'ring']],pet3:[[0,'cast',.8],...rep(3,340,150,'swish',1.5),...rep(3,430,150,'cut',.8),[850,'suck'],[1000,'burst',1.2],[1000,'boom',.8]],pet4:[[0,'swish',.8],[400,'swish',.6],[620,'thunk',1.3],[640,'rise',.34],[1020,'boom',1.2],[1020,'ring']],pet5:[[0,'dark',.7],[180,'suck'],[450,'flame'],[620,'flame'],[790,'flame'],[1000,'boom',1.3],[1000,'burst',1]],
  guard:[[260,'swish',.6],[420,'clang']],hurt:[[260,'swish',.6],[420,'ouch']],kill:[[0,'suck'],[60,'burst',.5]]};
-return{T,play(ac,job,k,{crit,still}={}){setup(ac);const l=T[k==='crit'?job:'']?.hit||T[job]?.[k]||(Array.isArray(T[k])&&T[k]);if(!l)return;const t0=ac.currentTime+.01,end=l.reduce((m,e)=>Math.max(m,e[0]),0);
+return{T,set sword(n){swN=n},
+// 只播命中的那一聲（合體攻擊的每一段）：i 是第幾段，越打越用力一點
+tap(ac,job,i=0){setup(ac);const l=T[job].hit,e=l[l.length-1];S[e[1]](ac.currentTime+.005,(e[2]||1)*Math.min(.8,.5+i*.04))},
+// rate：檢核頁慢動作時，聲音的間隔跟著拉長
+play(ac,job,k,{crit,still,rate=1}={}){setup(ac);const l=T[k==='crit'?job:'']?.hit||T[job]?.[k]||(Array.isArray(T[k])&&T[k]);if(!l)return;const t0=ac.currentTime+.01,end=l.reduce((m,e)=>Math.max(m,e[0]),0);
  if(still)return S[l[l.length-1][1]](t0,l[l.length-1][2]);
- for(const[ms,s,v]of l)S[s](t0+ms/1000,v);if(crit||k==='crit'){S.ring(t0+end/1000);S.thunk(t0+end/1000,.8)}}}
+ for(const[ms,s,v]of l)S[s](t0+ms/1000/rate,v);if(crit||k==='crit'){S.ring(t0+end/1000/rate);S.thunk(t0+end/1000/rate,.8)}}}
 })();
