@@ -890,7 +890,7 @@ function act2(k){const m=foe(),h=hero;if(!arm||!bst||!m||!h||['hurt','guard','he
    later(t+.1,()=>{owch(m,1.5);m.flash=.045;m.fc=n===5?'#8ea6d8':ARC[n][0];petHitL(n,i,1,mx+(i%3-1)*7,mid+(i%2?6:-6))})}}
  const go=()=>{const q=act(kk);const zf=ult?2.6:1.6,H0=n===2||n===5?26:0;const b=q[0]/1000;
   spirit(n,mx-(ult?150:110),-H0,mx+(ult?70:52),-H0*.6,ult?.75:.5,zf,.95,Math.max(0,b-(ult?.42:.28)));later(b,()=>{petHitL(n,0,ult?3:2,mx,mid,1);if(ult){petHit(n,1,2,mx-34,mid);petHit(n,2,2,mx+34,mid);Q('pillar',mx,0,{w:16,c:[ARC[n][1],ARC[n][0]],d:.7});shake=Math.max(shake,8)}});if(ult)later(q[2]/1000,()=>petHitL(n,1,2,mx,mid,1))};
- T?later(T,go):go();const R=[r[0]+T*1000,r[1]+T*1000];R.seg=Array.from({length:N},(_,i)=>(.26+i*g)*1000);if(ult)R.seg.push(r[2]+T*1000);R.T=T*1000;R.k=kk;if(!fwOn)fwGo(1);const ot=(r[1]+T*1000)/1000+.5;fwBusy=clock+ot;later(ot,()=>{fwBusy=0;fwGo(0)});return R}
+ T?later(T,go):go();const R=[r[0]+T*1000,r[1]+T*1000];R.seg=Array.from({length:N},(_,i)=>(.26+i*g)*1000);if(ult)R.seg.push(r[2]+T*1000);R.T=T*1000;R.k=kk;if(!fwOn)fwGo(1);const ot=(r[1]+T*1000)/1000+.5;const tk=fwBusy=clock+ot;later(ot,()=>{if(fwBusy!==tk)return;fwBusy=0;fwGo(0)});return R}
 // 合體（使用者：像假面騎士那樣變身，貼合身形）：寵物化成光飛進腰帶，戰甲從腰帶往頭和腳長出來。quick 是直接穿好（換場景時）
 function fuse(n,quick){n|=0;if(n===arm)return 0;const h=hero,was=arm;fwOn=0;fwBusy=0;if(!n){arm=0;petX=null;if(quick||STILL||!h)return 0;const X=h.x,c=ARC[was];Q('ring',X,-22,{r:34,w:2,c,d:.4});Q('cloud',X,-24,{r:20,m:12,c,d:.4});bits(X,-26,c,30,1.2);h.flash=.12;h.fc='#ffffff';return 420}
  load0('s/pet'+n);load0('s/fw');for(const k of[job,look()])load0('s/er_'+k[0]+(A[k]===A[k[0]]?'':'2'));afImg('hm'+n);for(const j of'wpamd')afImg('su_'+j);if(quick||STILL||!h){arm=n;armT=-9;return 0}
