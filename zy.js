@@ -5,7 +5,7 @@ window.ZY="鎧ㄎㄞˇ 爪ㄓㄨㄚˇ 炸ㄓㄚˋ 夾ㄐㄧㄚˊ 竄ㄘㄨㄢˋ 
 // 把畫面上的國字加上直式注音。字典以外的字不標；詞優先於單字
 const MAP=new Map(ZY.split(' ').map(s=>[s[0],s.slice(1)])),WD=ZYW,MAXW=Math.max(...Object.keys(WD).map(w=>w.length)),HAN=/[\u4e00-\u9fff]/;
 const SKIP='.nz,nav,script,style,svg,zy-t,.stat,.cb,.dmg,.cmd span,.cmd em,.pow span,.pow em,.hud .hearts';
-let on=localStorage.getItem('jiujiu-zy')!=='0';
+let on=localStorage.getItem('jiujiu-zy')==='1';
 const app=document.querySelector('#app'),btn=document.querySelector('#zy');
 const one=(c,z,tail)=>{const m=z.match(/^([^ˊˇˋ˙]+)([ˊˇˋ˙]?)$/),e=document.createElement('zy-c');e.append(c);if(m){const i=document.createElement('zy-i');i.dataset.z=[...m[1]].join('\n');i.style.setProperty('--n',m[1].length);if(m[2]){i.dataset.t=m[2];if(m[2]==='˙')i.className='l'}e.append(i)}if(tail)e.append(tail);return e};
 const mark=n=>{const t=n.nodeValue,w=document.createElement('zy-t');let i=0,buf='';const flush=()=>{if(buf){w.append(buf);buf=''}};
