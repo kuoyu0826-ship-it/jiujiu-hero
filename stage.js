@@ -1013,12 +1013,11 @@ function petHitL(n,i,l,X,Y,fin){const z=tier();petHit(n,i,l+z*.5,X,Y);if(!z||lit
  if(z>1){for(const s of[-1,1])Q('pillar',X+s*40,0,{w:9,c:['#fff6d0',c[0]],d:.55});glyph(X,Y,'star',['#ffe27a','#ffffff'],12,1.5,52);bits(X,Y,['#ffe27a','#ffffff',c[0]],26,1.7)}}
 // 3 級：身邊有 3 顆光球繞圈；5 級：6 顆。地板不放光（使用者 2026-12-25）
 function petAura(X,Y,G,n,back){const z=tier();if(!z||STILL||lite)return;const c=ARC[n],k=z>1?6:3;for(let i=0;i<k;i++){const a=clock*2.4+i/k*6.283,s=Math.sin(a);if(s<0!==!!back)continue;const px=X+Math.cos(a)*(20+z*3),py=Y+4+s*7;for(let j=0;j<6;j++){const b=a-j*.12;dotq(X+Math.cos(b)*(20+z*3),Y+4+Math.sin(b)*7,j>2?1:j?2:3,j?c[j%2]:z>1?'#ffe27a':'#ffffff',1-j*.16)}}x.globalAlpha=1}
-// 岩甲龜的冰盾：5 片冰晶繞著勇者，擋下扣血時碎掉
+// 岩甲龜的冰盾：擋下扣血的那一刻，5 片冰晶圍住勇者再碎掉，平常不顯示
 let iceOn=false;const iceB=(X,Y,back)=>{for(let i=0;i<5;i++){const a=(STILL?.4:clock*1.3)+i*1.2566,s=Math.sin(a);if(s<0!==!!back)continue;const px=Math.round(X+Math.cos(a)*27),py=Math.round(Y+s*6);for(let j=-7;j<8;j++){const w=Math.round((7-Math.abs(j))*.55);x.globalAlpha=back?.55:.9;x.fillStyle='#2a8ad0';x.fillRect(px-w-1,py+j,w*2+3,1);x.fillStyle=j<0?'#e6fdff':'#8ae0ff';x.fillRect(px-w,py+j,w*2+1,1)}x.fillStyle='#ffffff';x.fillRect(px-1,py-4,1,5)}x.globalAlpha=1};
-// 5 級絕招的小特效：1 龜冰盾（brk 是冰盾碎掉）2 鴞星光 3 狐火 4 鹿恢復愛心
-function aid(n,brk){const h=hero;if(!h||STILL)return;const X=h.x,c=ARC[n];if(brk){shake=3;Q('ring',X,-24,{r:46,w:3,c:['#ffffff','#5ad8ff'],d:.45});glyph(X,-24,'snow',['#ffffff','#8ae0ff','#2a8ad0'],26,1.5,130);bits(X,-24,['#ffffff','#8ae0ff'],22,1.4);return}
+// 5 級絕招的小特效：1 龜冰盾碎掉2 鴞星光 3 狐火 4 鹿恢復愛心
+function aid(n){const h=hero;if(!h||STILL)return;const X=h.x,c=ARC[n];if(n===1){shake=3;for(const s of[-1,1])Q('spike',X+s*24,0,{r:34,m:3,w:5,gap:8,c:['#e6fdff','#2a8ad0'],d:.55});Q('ring',X,-24,{r:46,w:3,c:['#ffffff','#5ad8ff'],d:.45});glyph(X,-24,'snow',['#ffffff','#8ae0ff','#2a8ad0'],26,1.5,130);bits(X,-24,['#ffffff','#8ae0ff'],22,1.4);return}
  spirit(n,X-46,n===2?-34:-4,X+16,n===2?-40:-12,.7,1.3,.95);Q('ring',X,-24,{r:44,w:2,c:['#ffffff',c[0]],d:.5});
- if(n===1){for(const s of[-1,1])Q('spike',X+s*24,0,{r:34,m:3,w:5,gap:8,c:['#e6fdff','#2a8ad0'],d:.55});glyph(X,-24,'snow',['#ffffff','#8ae0ff'],18,1.1,40)}
  if(n===2){Q('rays',X,-34,{r:52,m:12,c:['#ffffff','#ffdc5a'],d:.5});glyph(X,-40,'star',['#ffdc5a','#ffffff','#7a9cff'],20,1.1,20)}
  if(n===3){Q('cloud',X,-18,{r:30,m:14,c:['#d8fdff','#5ae8ff','#ff9a3a'],d:.5});floatUp(X,-8,'#5ae8ff',14);floatUp(X,-8,'#ff9a3a',8)}
  if(n===4){FX('heal',X,0,{rate:1.6});glyph(X,-26,'leaf',['#e6ff8a','#7affa0','#ffffff'],20,1.1,20);floatUp(X,-6,'#9affb0',18)}}
