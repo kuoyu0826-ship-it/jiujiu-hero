@@ -233,18 +233,18 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 /* 首頁照原本的大小，可以往下捲（使用者 2026-12-25） */
 .hero .wrap,.map .wrap,body:has(.hero) nav .wrap{max-width:1120px;padding-inline:max(20px,4vw)}
 /* 換職業：五個排一排，說明在下面 */
-.jbp>p{margin-bottom:12px!important}.jbp .wo{display:inline;color:var(--yel)}.jobs{position:relative;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding-bottom:var(--inf);--inf:236px}.jobs .win{padding:8px 10px 12px;gap:6px;cursor:pointer}.jobs .por{height:clamp(84px,calc(100dvh - 612px),300px)}.jobs .por i{transform:scale(var(--ps,1));transform-origin:50% 100%;bottom:16px}.jobs .sel{outline:3px solid #8fc1ff;outline-offset:3px}.jobs .sks{gap:6px}.jobs .sks button{flex:1 1 0;width:auto;min-width:0;min-height:46px}.jobs .sks .face{width:100%;max-width:44px;height:38px;background-size:cover}.jobs .skn{font-size:15px;line-height:1.35;flex:1}
+.jbp>p{margin-bottom:12px!important}.jbp .wo{display:inline;color:var(--yel)}.jobs{position:relative;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding-bottom:var(--inf);--inf:236px}.jobs .win{padding:8px 10px 12px;gap:6px;cursor:pointer}.jobs .por{height:clamp(84px,calc(100dvh - 648px),300px)}.jobs .por i{transform:scale(var(--ps,1));transform-origin:50% 100%;bottom:16px}.jobs .sel{outline:3px solid #8fc1ff;outline-offset:3px}.jobs .sks{gap:6px}.jobs .sks button{flex:1 1 0;width:auto;min-width:0;min-height:46px}.jobs .sks .face{width:100%;max-width:44px;height:38px;background-size:cover}.jobs .skn{font-size:15px;line-height:1.35;flex:1}
 .jobs .inf{display:none;position:absolute;left:0;right:0;bottom:0;height:calc(var(--inf) - 18px);padding:12px 18px;background:#141c30;box-shadow:inset 0 0 0 2px #8fc1ff;cursor:auto;overflow:auto;grid-template-columns:minmax(0,33fr) minmax(0,67fr);grid-auto-rows:max-content;gap:4px 24px;align-content:start}.jobs .sel .inf{display:grid}.jobs .inf p{grid-column:1;font-size:16px;line-height:1.5}.jobs .inf b.wo{display:inline;font-size:19px;color:var(--yel);margin-right:12px}.jobs .inf ul{grid-column:2;grid-row:1/9;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 16px}.jobs .inf li{border:0;border-left:1px solid var(--line);padding:2px 0 2px 14px}.jobs .hid .inf p{grid-column:1/3}
 /* 圖鑑：一次看一類 */
 .dxt{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.dxt [aria-pressed=true]{background:linear-gradient(#fff0b0 0 7%,#f4c452 7% 50%,#dca032 50% 90%,#8a5a14 90%);color:#241803;text-shadow:none}.dxs{display:none}.dxs.on{display:block}
-.cards{margin:8px 0 0;max-width:none;grid-template-columns:repeat(10,minmax(0,1fr))}.cards>*{aspect-ratio:auto;height:max(25px,calc((100dvh - 330px)/10 - 3px))}.dxb{margin-top:14px}
+.cards{margin:8px 0 0;max-width:none;grid-template-columns:repeat(10,minmax(0,1fr))}.cards>*{aspect-ratio:auto;height:max(25px,calc((100dvh - 330px)/10 - 3px))}
 .dxs .perks{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 0;gap:10px}.dxs .perk{padding:8px 12px;gap:10px}.dxs .perk span{font-size:15px;line-height:1.4}
 .dxs .dex{grid-template-columns:repeat(10,minmax(0,1fr))!important;max-width:none;margin:8px 0 14px;gap:10px}.dxs .dex .win{padding:8px 3px}.dxs .dex .sk{font-size:15px;line-height:1.4}
 /* 寵物、神器、教學、乘法表、玩家 */
 .pets{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
 .stp{display:grid;grid-template-columns:minmax(0,69fr) minmax(0,31fr);gap:0 26px;align-items:start}.stp>.head{grid-column:1/3}.stp .learn{grid-row:2/4;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.stp .tips{margin:0;grid-template-columns:minmax(0,1fr);gap:14px}.stp .tips p{font-size:17px;line-height:1.6}.stp>.row{margin-top:18px!important}
 .learn .tray{padding:14px;gap:6px}.learn .tray .pic{min-height:0}.learn .pic svg{height:clamp(110px,calc(100dvh - 460px),440px)}.stp .facts{padding:6px}.stp .facts button{min-height:0;height:clamp(33px,calc((100dvh - 230px)/9),58px)}
-.tbp .learn{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.tbp .tb button{aspect-ratio:auto;height:max(28px,calc((100dvh - 262px)/9 - 4px));min-height:0}.tbp .tb th{height:28px;line-height:1.1}.tbp>p{margin-top:8px!important}
+.tbp .learn{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.tbp .tb button{aspect-ratio:auto;height:max(28px,calc((100dvh - 280px)/9 - 4px));min-height:0}.tbp .tb th{height:28px;line-height:1.1}.tbp>p{margin-top:8px!important}
 /* 冒險：上面場景 3、下面選項 2（使用者 2026-12-25）；左邊題目、右邊按鈕 */
 .adv,.adv body{height:100dvh;min-height:0;overflow:hidden}.adv body{display:flex;flex-direction:column}.adv nav{flex:none}.adv #app{flex:1;min-height:0;display:flex;flex-direction:column}.adv #app>.stage{flex:1 1 0;height:auto;min-height:0}
 .adv .play,.adv.zy .play{box-sizing:border-box;flex:none;height:40%;width:100%;max-width:1180px;margin:0 auto;padding:12px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px 24px}
@@ -345,6 +345,11 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 @media(max-width:959px),(max-aspect-ratio:5/4){.adv .stage{--bw:62px;--bh:40px}.adv.zy .stage{--bw:84px}.adv .stage .hud{align-items:flex-start}.adv .stage .hud .a,.adv.zy .stage .hud .a,.adv .stage .fuse,.adv.zy .stage .fuse,.adv.zy .st-walk .fuse{box-sizing:border-box;width:var(--bw);height:var(--bh);min-height:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;font-size:17px!important;line-height:1;flex:none}.adv .stage .fuse,.adv.zy .stage .fuse,.adv.zy .st-walk .fuse{top:56px}/* 注音版怪物名字和血條是兩行 */@media(max-width:480px){.adv.zy .st-fight .fuse:not(.chg){top:70px}}.adv .stage .fuse .lkp{bottom:4px}.adv .stage .cb,.adv .stage:has(.fuse) .cb{right:calc(16px + var(--bw))}.adv .stage .lim,.adv .stage:has(#dress) .lim{left:calc(16px + var(--bw))}/* 手機：有倒數時連擊往下移，不要被倒數框擋到 */.adv.zy .stage:has(.lim) .cb{top:122px}@media(max-width:350px){.adv .stage:has(.lim) .cb{top:122px}}}
 /* 手機走路畫面：愛心很多時（究極造型 8 顆加盾牌）自動縮小，能量塊留在同一排，不會掉到「解除」後面（使用者 2026-12-26 截圖回報「重疊」） */
 @media(max-width:959px),(max-aspect-ratio:5/4){.adv .st-walk .hud{flex-wrap:nowrap;gap:8px 10px}.adv .st-walk .hud .ic{flex:none}.adv .st-walk .hearts.h5{flex:0 1 auto;min-width:0;padding-inline:9px}.adv .st-walk .hearts.h5>*{flex:0 1 auto;min-width:0;object-fit:contain}}
+/* 每一頁上面和最下面的「回到地圖」：同一個位置、大小、顏色 */
+.page>.hd{flex-wrap:nowrap;gap:12px;align-items:flex-start;min-height:44px}.hd h2{flex:1;min-width:0}.hd h2 small{white-space:nowrap}.hd .a,.ft .a{flex:none;min-height:44px;font-size:18px;white-space:nowrap}.ft{justify-content:flex-end;margin-top:20px}
+@media(min-width:960px){.ft{margin-top:14px}/* 背包的左右邊和其他頁對齊 */.page.shp{width:auto;max-width:1120px;padding-inline:max(20px,4vw);padding-top:30px}}
+@media(min-width:960px) and (min-aspect-ratio:5/4){.page.shp{max-width:1520px;padding-inline:max(24px,2.4vw);padding-top:16px}.page.shp>.hd{margin-bottom:4px}}
+@media(min-width:960px) and (min-aspect-ratio:5/4) and (max-height:640px){.page.shp{padding-top:8px}}
 </style></head><body>
 <nav aria-label="主選單"><div class="wrap"><a class="a home" href="#home">九九勇者</a><a class="a" href="#table">乘法表</a><a class="a" href="#bag">背包</a><button id="snd" aria-pressed="true">音效開</button><button id="zy" aria-pressed="true">注音開</button></div></nav>
 <main id="app"></main>
@@ -357,5 +362,5 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 <script src="pet-armor.js?v=22af02d2"></script>
 <script src="stage.js?v=730133ba"></script>
 <script src="zy.js?v=a1f1ad32"></script>
-<script src="sfx.js?v=ea6fe0fb"></script><script src="game.js?v=614dcad3"></script>
+<script src="sfx.js?v=ea6fe0fb"></script><script src="game.js?v=f6d3ba45"></script>
 </body></html>
