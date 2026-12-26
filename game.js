@@ -21,7 +21,7 @@ const NM=['','藍史萊姆','尖牙蝙蝠','毒菇怪','幽影斗篷','沙漠骷
 const JOBS={
 w:{n:'劍士',d:'王國的劍術高手，招招帥氣俐落。',own:['暈眩','每次攻擊有 20% 機率打暈怪物，馬上再打一下'],at:'揮劍攻擊',sk:[[1,'強力斬',3,'傷害 3',3,'slash'],[5,'迴旋斬',4,'傷害 4',4,'whirl'],[10,'裂空斬',8,'傷害 7',7,'big']],ult:['王者連斬',10]},
 p:{n:'盜賊',d:'披著夜色斗篷的彎刀好手。',own:['連擊','連續答對 2 題起，每題讓會心機率多 10%，最高 60%，答錯就重來'],at:'揮刀攻擊',sk:[[1,'影襲',3,'傷害 3',3,'shadow'],[5,'偷取',2,'傷害 1，偷到 1 顆能量塊',1,'steal','steal'],[10,'幻影連斬',8,'傷害 7',7,'big']],ult:['千影亂舞',10]},
-a:{n:'弓箭手',d:'百步穿楊的森林射手。',own:['弱點','5 秒內答對就找到弱點，那次攻擊傷害 +2'],at:'放箭攻擊',sk:[[1,'二連射',3,'傷害 3',3,'double'],[5,'鷹眼',2,'傷害 1，下一題看提示',1,'eye','hint'],[10,'貫雲箭',8,'傷害 7',7,'big']],ult:['流星箭雨',10]},
+a:{n:'弓箭手',d:'百步穿楊的森林射手。',own:['弱點','3 秒內答對就找到弱點，那次攻擊傷害 +2'],at:'放箭攻擊',sk:[[1,'二連射',3,'傷害 3',3,'double'],[5,'鷹眼',2,'傷害 1，下一題看提示',1,'eye','hint'],[10,'貫雲箭',8,'傷害 7',7,'big']],ult:['流星箭雨',10]},
 m:{n:'法師',d:'白袍大法師，會攻擊也會治療。',own:['冰凍','攻擊技能會凍住怪物，下一題答錯不扣愛心'],at:'射出魔力彈',sk:[[1,'火球術',3,'傷害 3',3,'fire'],[5,'治癒術',3,'恢復 1 顆愛心',0,'heal','heal'],[10,'隕石術',8,'傷害 7',7,'big']],ult:['天雷審判',10]},
 d:{n:'暗影術士',d:'隱藏角色。曾與魔王同行，如今站在你這邊。',own:['詛咒','攻擊技能會下咒，之後 3 題每答對一題多扣 2 點血'],at:'釋放暗影',sk:[[1,'暗影術',3,'傷害 4',4,'dark'],[5,'靈魂吸取',5,'傷害 2，恢復 1 顆愛心',2,'drain','drain'],[10,'冥火爆',8,'傷害 8',8,'big']],ult:['深淵降臨',12]}};
 // 武器已刪除（使用者 2026-12-25）。WC 是以前武器的價錢，只用來把買過武器的金幣退回去。全通關（九關加魔王至少一顆星）才開放暗影術士
@@ -418,8 +418,8 @@ if(G.mix)road();if(mode==='level')G.hid=G.rd!=='g'&&rnd(10)<5;if(mode==='review'
 function enter(){if(G.sv)return svEnter();const bk=G.bk;const{mode,n}=G;relic();if(gods()!=null&&!G.mph){G.mph=1;setTimeout(()=>{if(G?.mix&&$('#stage')){sart('morph');sfx('morph')}},300)}if(!G.pw)Stage.blade(0,true);Stage.seal(G.seal|0);Stage.pet(petOn());Stage.speed=has(7)?8:5.500;Stage.perk={jump2:has(2),magnet:has(4)};Stage.touch=touch;Stage.hero(S.job||'w');Stage.form(G.form>0);
 Stage.trap=trap;if(bk)Stage.world('k'+G.run,0,6,[{id:'b',k:'boss',img:G.k2?'h0':'b0',x:4,z:.8,r:2,red:G.rage||G.k2?1:0,t0:0}]);else if(mode==='level')Stage.world('l'+G.run,n,LEN,things(n).filter(e=>!G.done.includes(e.id)).map(e=>({...e,img:G.mon?.[e.id]?'s'+G.mon[e.id]:e.id==='b'&&G.rd==='g'?'h'+n:e.img,aura:G.rd==='g'&&e.id==='b'?'#ffc83a':G.rd==='e'&&'sbh'.includes(e.id[0])?'#b45aff':'',gold:e.id===G.gold})),traps(n));else Stage.world(mode+G.run,1,6,[{id:'b',k:'boss',img:'b1',x:4,z:.8,r:2}])}
 function fact(){if(!G.bag.length)G.bag=mix(N);const b=G.bag.pop();if(G.q&&G.q.b===b&&G.bag.length){G.bag.unshift(b);return G.bag.pop()}return b}
-// 專長（使用者 2026-12-24 選定，原本叫專屬玩法；2026-12-26「合併，改成專長」，舊的專長掉能量塊、MP 加成、超越多 2 次都刪除）：劍士暈眩 20%、盜賊連續答對會心機率變高、弓箭手 5 秒內找到弱點 +2、法師冰凍、暗影術士詛咒 3 題各 2 點。只在關卡裡有效
-const STUN=.2,WEAK=5000,CURSE=[3,2],mine=j=>is(j)&&G.mode==='level',/* 會心（使用者 2026-12-26 決定）：每個角色三成，普攻、技能、大絕都會發生，傷害一律 +2。盜賊連續答對 2 題起每題多一成，最高六成（cmb）；幸運護符多 10%，獵鷹之眼多 20%，幸運草每級多 5% */CRD=2,cmb=()=>mine('p')?Math.min(.3,.1*Math.max(0,G.combo-1)):0,CR=()=>.3+cmb()+(has(1)?.1:0)+(hasB(4)?.2:0)+.05*GR(4),crP=()=>Math.round(CR()*100),foxCr=i=>pmOk(i)&&has5(3);/* 靈狐 5 級絕招 */
+// 專長（使用者 2026-12-24 選定，原本叫專屬玩法；2026-12-26「合併，改成專長」，舊的專長掉能量塊、MP 加成、超越多 2 次都刪除）：劍士暈眩 20%、盜賊連續答對會心機率變高、弓箭手 3 秒內找到弱點 +2（2026-12-26「弓手改成3秒」，原本 5 秒；stage.js 的圈圈也要一起改）、法師冰凍、暗影術士詛咒 3 題各 2 點。只在關卡裡有效
+const STUN=.2,WEAK=3000,CURSE=[3,2],mine=j=>is(j)&&G.mode==='level',/* 會心（使用者 2026-12-26 決定）：每個角色三成，普攻、技能、大絕都會發生，傷害一律 +2。盜賊連續答對 2 題起每題多一成，最高六成（cmb）；幸運護符多 10%，獵鷹之眼多 20%，幸運草每級多 5% */CRD=2,cmb=()=>mine('p')?Math.min(.3,.1*Math.max(0,G.combo-1)):0,CR=()=>.3+cmb()+(has(1)?.1:0)+(hasB(4)?.2:0)+.05*GR(4),crP=()=>Math.round(CR()*100),foxCr=i=>pmOk(i)&&has5(3);/* 靈狐 5 級絕招 */
 const marks=()=>{const f=G.mode==='level'&&G.foe?.[0]!=='c';if(G.st==='hit')return;Stage.mark(f?{warn:!!G.def&&G.st==='ask',stun:G.stn===1,ice:!!G.ice,curse:G.curse|0,weak:!mine('a')?0:G.st==='ask'?G.wt+WEAK:G.st==='cmd'?G.weak?1:0:0}:{})};
 const POTS=2;   // 紅藥水每關最多喝幾瓶
 // 頭目攻擊（使用者：第三關開始，答對才可以擋下）：頭目每挨 2 下就出手 1 次（第 1、3、5…下之後），那一題是「擋攻擊」，答對只擋下、不出招；MP 和鬥氣照樣 +1
