@@ -347,10 +347,26 @@ const mk=(a,b,t)=>({a,b,t,o:t==='key'?null:opts(a,b,t)}),ansOf=q=>q.t==='gap'?q.
 // k、m 都是能量塊（stage.js 的種類名稱沿用 coin）
 const KIND={k:'coin',s:'slime',c:'chest',b:'boss',m:'coin'};
 // 使用者 2026-12-25「改成5隻小怪1王」（隨機冒險「一起改」）：加長兩段放第 3、第 5 隻，SX 把舊位置換成新位置
-const SL=['s0','s1','s2','s3','s4'],SX=x=>x>62?x+7.4:x>43.2?x+3.2:x,BX=SX(78.6),LEN=SX(79.6),/* 使用者要求裝置之間要有空地、不要重疊：任兩個裝置的邊緣至少隔 1 格（檢查：build/tests/lay.js）。頭目在 86（BX）：開戰會後退將近 5 格，所以 76.4 到頭目之間不放機關和魔物 */co=(id,x,h)=>({id,k:'coin',img:'coin',x:SX(x),z:0,r:1,h}),things=n=>[...Object.keys(G.eggs||{}).map(id=>({id,k:'chest',img:'pet6',x:id==='ce1'?4.9:SX(60.6),z:0,r:1.1})),co('m0',.8),co('m1',1.8),co('m2',2.8),co('m6',4.9,66),co('m3',31),co('m4',31.8),co('m5',32.6),co('m7',n===3?62.7:61.3,n===3?110:66),co('m8',66,n===3?110:66),...[8,28.4,45.1,60.8,67.15].map((x,i)=>({id:'s'+i,k:'slime',img:'s'+n,x,z:0,r:1.5,roam:1})),/* 大能量塊：一般跳躍就拿得到（最高約 85），兩顆一次跳躍可以一起拿；第 3 關靠蘑菇跳，放高一點 */{...co('k0',21.4,n===3?88:62),gem:1,r:1.1},{...co('k1',19.4,n===3?104:62),gem:1,r:1.1},{id:'c0',k:'chest',img:'chest',x:11.5,z:0,r:1.3},{id:'c1',k:'chest',img:'chest',x:SX(54.6),z:0,r:1.3},{id:G.hid?'h':'b',k:'boss',img:'b'+n,x:BX,z:.8,r:2.2}];
+const SL=['s0','s1','s2','s3','s4'],SX=x=>x>62?x+7.4:x>43.2?x+3.2:x,BX=SX(78.6),LEN=SX(79.6),/* 使用者要求裝置之間要有空地、不要重疊：任兩個裝置的邊緣至少隔 1 格（檢查：build/tests/lay.js）。頭目在 86（BX）：開戰會後退將近 5 格，所以 76.4 到頭目之間不放機關和魔物 */co=(id,x,h)=>({id,k:'coin',img:'coin',x,z:0,r:id[0]==='k'?1.1:1,h,gem:id[0]==='k'?1:0}),fixed=n=>[...Object.keys(G.eggs||{}).map(id=>({id,k:'chest',img:'pet6',x:id==='ce1'?4.9:SX(60.6),z:0,r:1.1})),...[8,28.4,45.1,60.8,67.15].map((x,i)=>({id:'s'+i,k:'slime',img:'s'+n,x,z:0,r:1.5,roam:1})),{id:G.hid?'h':'b',k:'boss',img:'b'+n,x:BX,z:.8,r:2.2}],things=n=>[...fixed(n),...scatter(n)];
+/* 能量塊、寶箱散落（使用者 2026-12-26「能量隨機散落關卡，總數不變，才不會每關都一樣的感覺」「每關一個寶箱，也是隨機散落」）：小的 9 顆、大的 2 顆、寶箱 1 個，每次進關重新決定位置，記在 G.co。
+地面上的東西離機關、鑰匙、大門、魔物、寵物蛋至少 0.9 格；空中的能量塊可以在窄的落穴、尖刺、滾石上方，跳過去時順便拿。ZN 是四段路各自至少幾顆小的，第一隻魔物前一定有 2 顆；兩顆大的不在同一段。
+小的有 3 顆在空中（一般跳躍拿得到，最高約 100，大的約 85）；第 3 關各有一顆大的、小的在蘑菇上方，要彈上去拿。檢查：build/scatter/ */
+const ZN=[[.6,8,2],[8,28.4,2],[28.4,54.8,1],[54.8,75.6,1]];
+function scatter(n){/* 偶爾會排到沒有空位，就整個重排 */for(let i=0;i<40&&G.co?.length!==12;i++)G.co=strew(n);return G.co}
+function strew(n){const hz=hazards(n),gnd=[],air=[],out=[],zone=x=>ZN.findIndex(z=>x<z[1]),far=(l,x,w)=>l.every(([a,b])=>Math.abs(x-a)>=b+w),both=(x,b)=>{gnd.push([x,b]);air.push([x,b])};
+both(54.8,2.2);for(const x of KX)both(SX(x),1.3);for(const e of fixed(n))both(e.x,e.k==='slime'?2.4:1.9);
+for(const h of hz){if(h.t==='wind'||h.t==='ice')continue;const r=h.t==='roll',x=r?(h.x+h.x2)/2:h.x,b=r?(h.x-h.x2)/2+.6:h.t==='dragon'?((h.n-1)*44+26)/40:({spring:30,lava:28,glow:16}[h.t]||h.w)/40;gnd.push([x,b+(h.t==='glow'?.7:.9)]);if(!(r||h.t==='glow'||h.t==='spike'||h.t==='pit'&&h.w<60))air.push([x,b+.9])}
+const all=Array.from({length:376},(_,i)=>+(.6+i*.2).toFixed(1)),near=(x,w)=>out.every(e=>Math.abs(x-e.x)>=(e.k==='chest'?1.7+w:e.gem||w>.4?1.6:.8)),find=(l,w,ok)=>mix(all).find(x=>ok(x)&&far(l,x,w)&&near(x,w));
+const ids=mix(N.map(i=>'m'+(i-1))),up=ids.slice(0,3),big=['k0','k1'];
+const put=(id,ok)=>{const g=id[0]==='k',h=g?62:up.includes(id)?52+rnd(15):undefined,x=find(h?air:gnd,g?.5:.3,ok);if(x!=null)out.push(co(id,x,h));return x!=null};
+if(n===3){const m=mix(hz.filter(h=>h.t==='spring'&&!h.p));out.push(co(big.pop(),m[0].x,88),co(ids.shift(),m[1].x,110))}
+const cx=find(gnd,.8,x=>x>9);if(cx!=null)out.push({id:'c0',k:'chest',img:'chest',x:cx,z:0,r:1.3});
+const sm=mix(ids);for(const[a,b,k]of ZN)for(let i=0;i<k;i++){const j=sm.findIndex(id=>put(id,x=>x>=a&&x<b));if(j>=0)sm.splice(j,1)}
+for(const id of big)put(id,x=>!out.some(e=>e.gem&&zone(e.x)===zone(x)));
+for(const id of sm)put(id,()=>true);return out}
 // 地圖機關：越後面的關卡越多。大門上是乘法題，三把鑰匙各有一個號碼，帶對的那把才打得開
-const traps=n=>{const a=G.mix?1+rnd(9):n,b=2+rnd(8),ks=mix([b,...mix([b-2,b-1,b+1,b+2].filter(v=>v>0&&v<10)).slice(0,2)]),pit=(x,p=0)=>({t:'pit',x,w:32+n*2+p});G.lock={a,b};
-return{lair:SX(70.8),feat:FEAT[n][0],hz:[pit(15.5),/* 使用者 2026-12-25「關卡彈簧拿掉，不有趣」：只留第 3 關的彈跳蘑菇 */n===3&&{t:'spring',x:19,m:1},...SCENE[n](pit),n>6&&n<9&&pit(63.4,-4),n>4&&{t:'spike',x:68.1,w:24}].filter(h=>h&&!(h.t==='glow'&&(G.eggs?.ce1&&h.x<6||G.eggs?.ce2&&h.x>60&&h.x<62))).map(h=>h.t==='ice'?h:{...h,x:SX(h.x),...(h.x2&&{x2:SX(h.x2)})}),keys:ks.map((v,i)=>({x:SX([44.7,46.7,48.7][i]),h:70,v})),door:{g:G.mix?'D':'ACB'[(n-1)/3|0],x:SX(51.6),k:b,text:`${a}×?=${a*b}`,done:`${a}×${b}=${a*b}`}}};
+const KX=[44.7,46.7,48.7],hazards=n=>{const pit=(x,p=0)=>({t:'pit',x,w:32+n*2+p});return [pit(15.5),/* 使用者 2026-12-25「關卡彈簧拿掉，不有趣」：只留第 3 關的彈跳蘑菇 */n===3&&{t:'spring',x:19,m:1},...SCENE[n](pit),n>6&&n<9&&pit(63.4,-4),n>4&&{t:'spike',x:68.1,w:24}].filter(h=>h&&!(h.t==='glow'&&(G.eggs?.ce1&&h.x<6||G.eggs?.ce2&&h.x>60&&h.x<62))).map(h=>h.t==='ice'?h:{...h,x:SX(h.x),...(h.x2&&{x2:SX(h.x2)})})},traps=n=>{const a=G.mix?1+rnd(9):n,b=2+rnd(8),ks=mix([b,...mix([b-2,b-1,b+1,b+2].filter(v=>v>0&&v<10)).slice(0,2)]);G.lock={a,b};
+return{lair:SX(70.8),feat:FEAT[n][0],hz:hazards(n),keys:ks.map((v,i)=>({x:SX(KX[i]),h:70,v})),door:{g:G.mix?'D':'ACB'[(n-1)/3|0],x:SX(51.6),k:b,text:`${a}×?=${a*b}`,done:`${a}×${b}=${a*b}`}}};
 // 場景特色（使用者 2026-12-24「直接做」）：每關一種，取代原本的落石、噴火和第二個落穴。畫法和碰撞在 stage.js。FEAT 是 [開始說明的位置, 說明]
 const FEAT=[0,[17,'順風吹來了！跟著風跑得更快、跳得更遠。'],[2,'洞窟好暗！發光的蘑菇會照亮陷阱。'],[17,'踩到大蘑菇會彈得很高，洞口也能靠它跳過去！'],[17.4,'幽靈地板會消失！等它亮起來再過去。'],[17.4,'小心流沙！一直跳才不會沉下去。'],[17,'前面有滾石！看準時機跳過去。'],[17.4,'地面發亮就是熔岩要噴了，先停下來！'],[2,'整關都是冰面！停下來會多滑一段，早點放手。'],[17,'飛龍來了！地上有紅圈的地方會掉火球。']];
 const SCENE=[0,()=>[{t:'wind',x:23.8,w:110},{t:'wind',x:38,w:170}],
