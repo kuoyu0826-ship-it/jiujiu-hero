@@ -303,6 +303,7 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 /* 下面的欄位左右也對齊上面的按鈕和血條（很寬的螢幕維持置中） */@media(min-width:960px) and (max-width:1500px) and (min-aspect-ratio:5/4){.adv body:not([data-st=end]) .play,.adv.zy body:not([data-st=end]) .play,.adv .play:not(.end):has(>.cmd),.adv.zy .play:not(.end):has(>.cmd){max-width:none;padding-inline:14px}}
 /* 手機橫放：合體攻擊和普攻並排，放不下說明 */@media(max-height:500px) and (max-width:959px) and (orientation:landscape){.adv .cmd .bst span,.adv .cmd:has(.bst) #atk span{display:none}.adv .cmd .bst strong,.adv .cmd:has(.bst) #atk strong{font-size:16px}.adv .cmd:has(.bst) .bst,.adv .cmd:has(.bst) #atk{column-gap:6px;padding-inline:6px}.adv .cmd:has(.bst) .bst em,.adv .cmd:has(.bst) #atk em{font-size:12px;min-width:0;padding-inline:5px}.adv .cmd .bst strong{font-size:15px;white-space:nowrap}}
 /* 鎧甲連擊：「解除」按鈕下緣的三個燈，連續答對幾題就亮幾個 */
+/* 超級裝甲：合體按鈕上緣的金色進度條，滿 5 題變身 */.fuse .sub{position:absolute;left:4px;right:4px;top:3px;height:4px;background:#0b1430;text-decoration:none}.fuse .sub::after{content:"";display:block;height:100%;width:calc(var(--p)*100%);background:#ffdc6a}.fuse.sup{background:linear-gradient(#fff2b0 0 6%,#d8982c 6% 50%,#a86a14 50% 92%,#4a2c06 92%)!important}.supn{position:absolute;inset:16% 0 auto;z-index:4;text-align:center;font-weight:900;font-size:clamp(28px,6vw,46px);line-height:1.15;color:#fff;text-shadow:3px 3px 0 #5a3206,-2px -2px 0 #5a3206,2px -2px 0 #5a3206,-2px 2px 0 #5a3206;pointer-events:none;animation:supn 1.5s both}.supn small{display:block;font-size:.55em;color:#ffdc6a}.stage:has(.supn) .cb{visibility:hidden}@keyframes supn{0%{opacity:0;transform:scale(2)}14%{opacity:1;transform:none}80%{opacity:1}to{opacity:0}}
 .fuse .lkp{position:absolute;left:0;right:0;bottom:5px;width:auto!important;height:auto!important;display:flex;justify-content:center;gap:5px;background:none;--c:#5ad8ff}.fuse:has(.lkp) b{transform:translateY(-5px)}.lkp s{width:8px;height:6px;background:#0b1430;box-shadow:0 0 0 1px #05070d}.lkp s.on{background:var(--c);box-shadow:0 0 0 1px #05070d,0 0 6px var(--c)}.lkp[data-pet="2"]{--c:#ffdc5a}.lkp[data-pet="3"]{--c:#ff9a3a}.lkp[data-pet="4"]{--c:#7affa0}.lkp[data-pet="5"]{--c:#fff}.lkp.full s{animation:lkp .7s ease-in-out infinite alternate}@keyframes lkp{to{background:#fff;box-shadow:0 0 0 1px #05070d,0 0 10px 2px var(--c)}}
 .dmg.lk{font-size:80px;color:#d8f8ff;-webkit-text-stroke-color:#0a3a6a}.dmg.lk2{color:#ffe88a;-webkit-text-stroke-color:#1a2a7a}.dmg.lk3{color:#ffc07a;-webkit-text-stroke-color:#5a1a0a}.dmg.lk4{color:#c8ffb0;-webkit-text-stroke-color:#0a4a2a}.dmg.lk5{color:#fff;-webkit-text-stroke-color:#24408a}
 @media(prefers-reduced-motion:reduce){.lkp.full s{animation:none}}
@@ -355,7 +356,7 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 <script src="rogue-art.js?v=7fba07e5"></script>
 <script src="castle.js?v=8eacd6e8"></script>
 <script src="pet-armor.js?v=22af02d2"></script>
-<script src="stage.js?v=d8492224"></script>
+<script src="stage.js?v=e15028f6"></script>
 <script src="zy.js?v=471db4d2"></script>
-<script src="sfx.js?v=ea6fe0fb"></script><script src="game.js?v=d03dd343"></script>
+<script src="sfx.js?v=ea6fe0fb"></script><script src="game.js?v=03311e91"></script>
 </body></html>
