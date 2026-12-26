@@ -1063,13 +1063,12 @@ const deerHit=(i,l,X,Y)=>{const Hh=70+l*14,dir=i%2?-1:1,d=.48+l*.05,R=h=>7+h*(.2
   for(let s=0;s<3;s++)for(let k=0;k<n;k++){const h=k/n*Hh*up,a=clock*13*dir+k/n*7.2+s*2.094,b=Math.sin(a);dotq(X0+Math.cos(a)*R(h)+Math.sin(h*.09+clock*8)*3,G-3-h+b*R(h)*.22,b>.3?4:b>0?3:2,k%9===0?'#ffffff':['#e6ff8a','#5ce08a','#1f9a5c'][s],o*(b>0?.95:.4))}
   for(let k=0;k<10+l*3;k++){const q=(hash(k+i*9)+p*1.5)%1,h=q*Hh*1.1*up,a=clock*(8+hash(k)*4)*dir+k*2.4,b=Math.sin(a),r=R(h)*1.35+4;leafAt(Math.round(X0+Math.cos(a)*r),Math.round(G-5-h+b*r*.25),(k+(clock*12|0))&1,l>1.8&&k%3===0?2:1,k%3?'#7affa0':'#c8f060',o*(b>0?1:.5))}});
  later(d*.6,()=>{glyph(X,Y,'leaf',['#e6ff8a','#7affa0','#ffffff'],6+l*5,1.5,20);Q('ring',X,Y,{r:22+l*12,w:2,c:['#ffffff','#7affa0'],d:.3})});bits(X,Y,ARC[4],8+l*6,1.3)};
-/* 靈狐：九尾狐火（使用者 2026-12-26 20:28「靈狐的比較不明顯」）。狐火從怪物腳下燒成一圈尾巴張開，前面連打 5 條，最後一下 9 條，外圍還有狐火繞著收進來。尾巴照靈狐的樣子：橘紅色、尾端藍白，才不會像岩甲龜的冰刺；深紅外緣讓亮的背景也看得清楚 */
-const foxHit=(i,l,X,Y)=>{const n=l>=2?9:5,R=(40+l*15)*(big()?1.15:1),d=.44+l*.07,st=lite?6:3.5,side=i%2?-1:1;
- cfx(d,(p,G)=>{const X0=X-camx,Y0=G-3,gr=1-(1-Math.min(1,p*2.8))**2,o=Math.min(1,p*9,(1-p)*3.4);lit(X0,G+Y,46+l*14,'#ff8a2a',o*.6);
-  for(let j=0;j<n;j++){/* 從外側畫到中間，一條一條畫，才看得出每條尾巴 */const k=j%2?n-1-(j>>1):j>>1,u0=k/(n-1)*2-1,a=u0*1.16+Math.sin(clock*9+k*1.7)*.07,L=R*(1-Math.abs(u0)*.2)*gr;
-   for(const[k0,col]of[[1.4,'#6a1008'],[1,'#f0501a'],[.66,'#ff9a2a'],[.32,'#fff0a8']])for(let q=3;q<L;q+=st){const u=q/R,b=Math.max(-1.42,Math.min(1.42,a+Math.sin(u*2.8)*.42*Math.sign(u0||side)))+Math.sin(u*7-clock*16+k)*.05,w=(3+l*1.5)*Math.sin(Math.min(1,.04+u*.96)**1.5*3.05)*k0*1.25+(k0>1?1.5:0);if(w<.7)continue;const yy=Y0-Math.cos(b)*q*.95;const tip=u>.68&&k0<=1;const z=Math.max(1,Math.round(w*1.5));if(yy+z/2>G+2)continue;dotq(X0+Math.sin(b)*q-z/2,yy-z/2,z,tip?k0<.5?'#ffffff':k0<1?'#d8fbff':'#5ad8ff':col,o*(k0>1?.85:1))}}
-  const m=l>=2?9:4,z=Math.max(0,1-p*1.7);if(z>0)for(let k=0;k<m;k++){const a=clock*7*side+k/m*6.283,r=(R+10)*z,x1=X0+Math.cos(a)*r,y1=G+Y+Math.sin(a)*r*.5;for(let j=0;j<7;j++)dotq(x1+(hash(j+k*7)-.5)*4,y1-j*2.4,j<2?5:j<4?4:2,j<2?'#ffffff':j<4?'#7af0ff':'#2a8af4',o)}});
- Q('ring',X,-3,{r:30+l*16,sq:.3,w:3,c:['#ffffff','#ff9a3a','#5ae8ff'],d:.42});if(l>=2)Q('cloud',X,Y,{r:18+l*9,m:8+l*3,c:['#ffffff','#ffd27a','#ff7a2a','#5ae8ff'],d:.5,wait:.16});floatUp(X,-8,'#7af0ff',4+l*4);floatUp(X,-8,'#ff9a3a',2+l*2);bits(X,Y,['#ffffff','#7af0ff','#ff9a3a'],8+l*8,1.3+l*.2)};
+/* 靈狐：狐火尾巴（使用者 2026-12-26 20:28「靈狐的比較不明顯」，20:32「太多了，而且應該淡化一點」）。前面連打每下 2 條，左右輪流，最後一下 5 條；半透明、沒有外框，看得到後面的怪物。橘紅色、尾端藍白，才不會像岩甲龜的冰刺 */
+const foxHit=(i,l,X,Y)=>{const fin=l>=2,n=fin?5:2,R=(36+l*12)*(big()?1.15:1),d=fin?.6:.3,st=lite?5:3,side=i%2?-1:1,A=fin?.85:.5;
+ cfx(d,(p,G)=>{const X0=X-camx,Y0=G-3,gr=1-(1-Math.min(1,p*2.8))**2,o=Math.min(1,p*8,(1-p)*3.2);lit(X0,G+Y,34+l*9,'#ff8a2a',o*.35);
+  for(let k=0;k<n;k++){const u0=fin?k/2-1:side*(.35+k*.5),a=u0*.92+Math.sin(clock*9+k*1.7)*.07,L=R*(1-Math.abs(u0)*.18)*gr;
+   for(const[k0,col,al]of[[1,'#f0601a',.55],[.6,'#ffa63a',.6],[.26,'#fff0b0',.8]])for(let q=6;q<L;q+=st){const u=q/R,b=a+Math.sin(u*2.8)*.3*Math.sign(u0||side),w=(3+l*1.3)*Math.sin(Math.min(1,.04+u*.96)**1.5*3.05)*k0*1.2;if(w<.7)continue;const z=Math.max(1,Math.round(w*1.4)),yy=Y0-Math.cos(b)*q*.95;if(yy+z/2>G+2)continue;dotq(X0+Math.sin(b)*q-z/2,yy-z/2,z,u>.7?k0<.5?'#ffffff':k0<1?'#d8fbff':'#6ad8ff':col,o*A*al)}}});
+ Q('ring',X,-3,{r:24+l*13,sq:.3,w:2,c:['#ff9a3a','#5ae8ff'],d:.36});floatUp(X,-8,'#7af0ff',2+l*2);floatUp(X,-8,'#ff9a3a',1+l);bits(X,Y,['#7af0ff','#ff9a3a'],5+l*5,1.2)};
 // 每一段的特效：第 i 段，l 是大小 1 到 3
 function petHit(n,i,l,X,Y){const c=ARC[n],s=i%2?-1:1;
  if(n===1){Q('spike',X,0,{r:26+l*16,m:3+l*2,w:5+l*2,gap:10,c:['#e6fdff','#2a8ad0'],d:.5});Q('ring',X,-2,{r:26+l*18,sq:.3,w:3,c,d:.45});Q('cloud',X,-6,{r:18+l*12,m:8+l*5,c:['#e6fdff','#8ad8ff','#7a8aa0'],d:.5})}
