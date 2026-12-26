@@ -1055,12 +1055,20 @@ const headOf=a=>{const m=headM[a.k]??=(()=>{const m=new Map(),l=window.ANCH?.[a.
 // 寵物的守護靈：放大的寵物發著光衝過怪物。z 是倍率
 const spirit=(n,x0,y0,x1,y1,d,z,al=.85,wait=0,fr=4)=>cfx(d,(p,G)=>{const im=load0('s/pet'+n);if(!im.ok)return;const u=ease(p),X=x0+(x1-x0)*u,Y=y0+(y1-y0)*u-Math.sin(p*3.14)*8*z*.4,f=x1<x0?-1:1,sx=48*(fr+((clock*10|0)&1)),o=al*Math.min(1,p*6,(1-p)*3.2);sil(im,[sx,0,48,46],ARC[n][0]);
  x.save();x.translate(Math.round(X-camx),Math.round(G+Y));if(f<0)x.scale(-1,1);x.scale(z,z);if(!lite)for(let i=3;i;i--){x.globalAlpha=o*.17*(4-i);x.drawImage(off,0,0,48,46,-24-i*7,-PF[n],48,46)}x.globalAlpha=o*.55;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])x.drawImage(off,0,0,48,46,-24+a,-PF[n]+b,48,46);x.globalAlpha=o;x.drawImage(im,sx,0,48,46,-24,-PF[n],48,46);x.restore()},{wait});
+/* 翠角鹿：葉子旋風（使用者 2026-12-26 18:06「烏龜跟鹿的攻擊特效一樣，只是藍色跟綠色，將鹿的改掉」），不再用地刺 */
+const LEAF=[[0,-2],[1,-1],[0,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[-2,2]],leafAt=(X,Y,f,z,c,al)=>{for(const[a,b]of LEAF)dotq(X+(f?a:-a)*z,Y+b*z,z,!a&&b<2?'#f4ffd0':c,al)};
+const deerHit=(i,l,X,Y)=>{const Hh=70+l*14,dir=i%2?-1:1,d=.48+l*.05,R=h=>7+h*(.26+l*.05);
+ cfx(d,(p,G)=>{const X0=X-camx+dir*(p-.5)*16,o=Math.min(1,p*7,(1-p)*3.5),up=Math.min(1,p*3.2),n=lite?60:110;lit(X0,G-Hh*.5,40+l*8,'#7affa0',o*.6);
+  for(let h=0;h<Hh*up;h+=3){/* 半透明的風柱 */const r=R(h);x.globalAlpha=o*.24*(1-h/Hh);x.fillStyle='#2ab06a';x.fillRect(Math.round(X0+Math.sin(h*.09+clock*8)*3-r),Math.round(G-3-h),Math.round(r*2),3)}
+  for(let s=0;s<3;s++)for(let k=0;k<n;k++){const h=k/n*Hh*up,a=clock*13*dir+k/n*7.2+s*2.094,b=Math.sin(a);dotq(X0+Math.cos(a)*R(h)+Math.sin(h*.09+clock*8)*3,G-3-h+b*R(h)*.22,b>.3?4:b>0?3:2,k%9===0?'#ffffff':['#e6ff8a','#5ce08a','#1f9a5c'][s],o*(b>0?.95:.4))}
+  for(let k=0;k<10+l*3;k++){const q=(hash(k+i*9)+p*1.5)%1,h=q*Hh*1.1*up,a=clock*(8+hash(k)*4)*dir+k*2.4,b=Math.sin(a),r=R(h)*1.35+4;leafAt(Math.round(X0+Math.cos(a)*r),Math.round(G-5-h+b*r*.25),(k+(clock*12|0))&1,l>1.8&&k%3===0?2:1,k%3?'#7affa0':'#c8f060',o*(b>0?1:.5))}});
+ later(d*.6,()=>{glyph(X,Y,'leaf',['#e6ff8a','#7affa0','#ffffff'],6+l*5,1.5,20);Q('ring',X,Y,{r:22+l*12,w:2,c:['#ffffff','#7affa0'],d:.3})});bits(X,Y,ARC[4],8+l*6,1.3)};
 // 每一段的特效：第 i 段，l 是大小 1 到 3
 function petHit(n,i,l,X,Y){const c=ARC[n],s=i%2?-1:1;
  if(n===1){Q('spike',X,0,{r:26+l*16,m:3+l*2,w:5+l*2,gap:10,c:['#e6fdff','#2a8ad0'],d:.5});Q('ring',X,-2,{r:26+l*18,sq:.3,w:3,c,d:.45});Q('cloud',X,-6,{r:18+l*12,m:8+l*5,c:['#e6fdff','#8ad8ff','#7a8aa0'],d:.5})}
  if(n===2){for(let k=0;k<3+l*2;k++){const y0=Y-44+k*12,x0=X-96-k*5,w=k*.018;cfx(.17,(p,G)=>{const X1=x0+(X-x0)*p-camx,Y1=G+y0+(Y-y0)*p;for(let j=0;j<16;j++)dotq(X1-j*1.5,Y1-(Y-y0)/(X-x0)*j*1.5,j<3?2:j<11?4:2,j<3?'#fff6c0':j%3?c[0]:'#dce6ff',1)},{wait:w})}Q('slash',X,Y,{r:22+l*8,w:4+l,a:s*.7,c:['#ffffff',c[0]],wait:.13,d:.32});glyph(X,Y,'star',['#ffdc5a','#ffffff'],4+l*4,1.2,40)}
  if(n===3){for(let k=-1;k<2;k++)Q('slash',X+k*7,Y+k*5,{r:20+l*9,w:3+l*1.5,a:s>0?-.8:2.3,c:k?['#ff9a3a','#d84a10']:['#ffffff','#5ae8ff'],d:.3,wait:(k+1)*.025});Q('cloud',X,Y,{r:12+l*10,m:5+l*5,c:['#d8fdff','#5ae8ff','#2a7ae0'],d:.42})}
- if(n===4){Q('spike',X+s*(6+l*4),0,{r:34+l*16,m:3+l,w:4+l,gap:9,c:['#e6ff8a','#2ab06a'],d:.42});for(const v of l>1?[-1,1]:[s])cfx(.34,(p,G)=>{const o=Math.min(1,(1-p)*2.5),r=(26+l*12)*ease(Math.min(1,p*2.4)),b=(x0,y0,a,L,d)=>{for(let q=0;q<L;q++)dotq(x0+Math.cos(a)*q,y0-Math.sin(a)*q,d>1?3:2,q%7?c[1]:'#ffffff',o);if(d)for(const u of[.45,.8])b(x0+Math.cos(a)*L*u,y0-Math.sin(a)*L*u,a+(u<.6?.75:-.7),L*.5,d-1)};b(X-camx-v*24,G+Y+20,v>0?.95:2.19,r,2)});glyph(X,Y,'leaf',['#e6ff8a','#7affa0'],4+l*4,1.1,30)}
+ if(n===4)return deerHit(i,l,X,Y);
  if(n===5){for(let k=-1;k<2;k++)Q('slash',X+k*9-3,Y+k*3,{r:24+l*10,w:4+l*1.6,a:s>0?-1.05:2.1,c:['#ffffff','#8ab8ff'],d:.32});Q('cloud',X,Y+4,{r:14+l*12,m:7+l*6,c:['#ffffff','#ffe9a8','#a8ccff','#4a66a8'],d:.45});if(l>2)Q('rays',X,Y,{r:70,m:14,c:['#ffffff','#8ab8ff'],d:.45})}
  bits(X,Y,c,8+l*8,1+l*.25)}
 /* 合體後的招式：先用鎧甲連打 N 段（SEG，每段 1 點傷害），再放原本的招式加上守護靈。大絕改用兩段大絕的動作。
