@@ -696,8 +696,8 @@ function step(dt){clock+=dt;shake=Math.max(0,shake-dt*11);
   if(hero.y<0||hero.vy<0){hero.y+=hero.vy*dt;hero.vy+=560*dt;if(hero.y>=0){hero.y=0;hero.vy=0;bits(hero.x,-2,['#fff','#d8c8a0'],6,.4)}}
   hazards(dt,px0);hero.al=clock<inv&&Math.floor(clock*14)%2?.35:1;
   if(!fallP&&perk.magnet)for(const e of Object.values(ents))if(e.k==='coin'&&!e.gem&&Math.abs(e.x-hero.x)<66){e.x+=Math.sign(hero.x-e.x)*Math.min(150*dt,Math.abs(hero.x-e.x));e.m.x=e.x;if(e.h)e.h=Math.max(0,e.h-190*dt)}
-  for(const[id,e]of Object.entries(ents)){if(fallP||e.dead||e.off||Math.abs(e.m.x-hero.x)>=e.r*U)continue;const air=hero.y<0,coin=e.k==='coin';if(coin){const c=-14-(e.h||0);if(c<hero.y-(e.gem?44:60)||c>hero.y+6)continue}else if(air&&(hero.vy<0?hero.y<-14:hero.y<-36))continue;
-   const st=air&&hero.vy>0&&!coin;if(!coin){tgt=null;keys={}}if(touchCb?.(id,st)===false){hero.x=e.m.x-e.r*U-14;hero.y=hero.vy=0}else if(st&&e.k!=='chest'&&mode==='battle')owch(e.m,2);break}}
+  for(const[id,e]of Object.entries(ents)){if(fallP||e.dead||e.off||Math.abs(e.m.x-hero.x)>=e.r*U)continue;const air=hero.y<0,coin=e.k==='coin';let hi=false;if(coin){const c=-14-(e.h||0);if(c<hero.y-(e.gem?44:60)||c>hero.y+6)continue}else if(air&&(hero.vy<0?hero.y<-14:hero.y<-36)){if(e.k!=='boss'||hero.x<e.m.x)continue;hi=true}/* 頭目不能從頭上跳過去：飛過牠的正上方也會開戰，不算踩頭（使用者 2026-12-26 檢核） */
+   const st=air&&hero.vy>0&&!coin&&!hi;if(!coin){tgt=null;keys={}}if(touchCb?.(id,st)===false){hero.x=e.m.x-e.r*U-14;hero.vy=0;if(!hi)hero.y=0}else if(st&&e.k!=='chest'&&mode==='battle')owch(e.m,2);break}}
  if(mode==='walk'&&!fallP)play(hero,hero.y<0?(hero.vy<0?'jump':'fall'):mv?'run':'idle');
  if(mode==='end'&&hero.a==='idle'&&!STILL){if(mood==='yay'&&(busyT-=dt)<0){busyT=2.4;once(hero,'atk2',700)}if(mood==='sad')play(hero,'die',{loop:false,hold:1})}
  tick(hero,dt);for(const e of Object.values(ents)){if(!e.m.k)continue;if(e.roam&&mode==='walk'&&!e.dead){const o=e.m.x;e.m.x=e.x+Math.sin(clock*.8+e.x)*14;e.m.f=e.m.x>o?1:-1;play(e.m,'walk')}if(!(mk.ice&&e===ents[foeId]&&mode==='battle'))tick(e.m,dt*(mk.stun&&e===ents[foeId]?.35:1));if(e.gold&&!e.dead&&rnd()<dt*9)floatUp(e.m.x,-8,'#ffe27a',1)}}
