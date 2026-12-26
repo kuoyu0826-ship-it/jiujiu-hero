@@ -1030,7 +1030,7 @@ const sTint=(S,f,c)=>{const m=S.tn??={},k=f[0]+','+f[1]+c;return m[k]??=(()=>{co
 function supTidy(){const e='S'+arm+look();for(const k in suits)if(k[0]==='S'&&!k.startsWith(e.slice(0,3)))delete suits[k]}
 const supEr=()=>{for(const k of[job,look()])load0('s/er_'+k[0]+(A[k]===A[k[0]]?'':'2'))};
 function supPre(){if(!arm||sup||!hero)return;supEr();supTidy();sup=1;try{for(const k of new Set([hero.k,look()])){load('s/'+k)}for(let i=0;i<=8;i++)for(const f of[0,1])wbImg(arm,i,f)}finally{sup=0}}
-function superUp(v,quick){v=v?1:0;if(v===sup||v&&!arm)return 0;if(v)supEr();const h=hero;if(!v||quick||STILL||!h){sup=v;supT=-99;fwT=-9;if(!v&&h&&!quick&&!STILL){Q('ring',h.x,-24,{r:40,w:2,c:ARC[arm]||['#ffffff'],d:.4});bits(h.x,-26,['#ffdc6a','#ffffff'],26,1.2);h.flash=.1;h.fc='#ffffff'}return 0}
+function superUp(v,quick){v=v?1:0;if(v===sup||v&&!arm)return 0;if(v)supEr();const h=hero;if(!v||quick||STILL||!h){sup=v;supT=-99;fwT=-9;/* 直接變回鎧甲：合體攻擊「鎧甲從武器飛回身上」那一段取消（使用者 2026-12-26） */if(!v){fwOn=0;fwBusy=0}if(!v&&h&&!quick&&!STILL){Q('ring',h.x,-24,{r:40,w:2,c:ARC[arm]||['#ffffff'],d:.4});bits(h.x,-26,['#ffdc6a','#ffffff'],26,1.2);h.flash=.1;h.fc='#ffffff'}return 0}
  supTidy();const n=arm,c=ARC[n],hx=h.x,at=(t,f)=>later(t,()=>{if(sup&&arm===n)f()});sup=1;supT=clock;tone=null;play(h,'idle');fx.push({k:'d',c:'4,4,20',s:clock,t:clock+SUPO+.3});
  /* 開場：寵物在身後現身，光往身上集中 */spirit(n,hx-46,-14,hx-14,-20,.95,2.1,.7,0,0);
  for(let i=0;i<54;i++){const a=rnd()*6.283,R=60+rnd()*50,w=rnd()*.5;cfx(.4,(p,G)=>{const r=R*(1-p*p);dotq(hx-camx+Math.cos(a+p)*r,G-24+Math.sin(a+p)*r*.7,i%3?2:3,i%4?i&1?c[0]:'#ffdc6a':'#ffffff',p*1.4)},{wait:w})}
