@@ -351,6 +351,27 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 @media(min-width:960px){.ft{margin-top:14px}/* 背包的左右邊和其他頁對齊 */.page.shp{width:auto;max-width:1120px;padding-inline:max(20px,4vw);padding-top:30px}}
 @media(min-width:960px) and (min-aspect-ratio:5/4){.page.shp{max-width:1520px;padding-inline:max(24px,2.4vw);padding-top:16px}.page.shp>.hd{margin-bottom:4px}}
 @media(min-width:960px) and (min-aspect-ratio:5/4) and (max-height:640px){.page.shp{padding-top:8px}}
+
+/* 兩個開關並排 */
+.swr{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+.tg{box-sizing:border-box;min-width:0;height:clamp(56px,8.6dvh,76px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:5px 6px;padding:0 11px;border:0;border-radius:0;text-align:left;background:#101626;color:var(--k);box-shadow:0 0 0 3px #05070d,inset 0 0 0 3px var(--k)}
+.tg.bst{--k:var(--u1);--on:linear-gradient(#fff 0 6%,var(--u1) 6% 50%,var(--u2) 50% 92%,var(--u3) 92%);--ink:var(--ut)}
+.tg.pw2{--k:#ffc04a;--on:linear-gradient(#fff 0 6%,#ffcf5a 6% 50%,#f0a02a 50% 92%,#8a4a08 92%);--ink:#3a1c00}
+.tg strong{font-size:21px;line-height:1.1;white-space:nowrap}
+.tg em{font-style:normal;font-size:14px;line-height:1;padding:4px 6px;background:var(--k);color:var(--ink);font-weight:700;white-space:nowrap}
+.tg span{grid-column:1/-1;font-size:15px;line-height:1.15;color:#e2ebff;font-weight:500;white-space:nowrap}
+.tg:disabled:not(.on){opacity:1;background:#141824;color:#8d93a8;box-shadow:0 0 0 3px #05070d,inset 0 0 0 3px #343c54}
+.tg:disabled:not(.on) em{background:#2a3148;color:#a2a9be}.tg:disabled:not(.on) span{color:#a2a9be}
+.tg.on{opacity:1;background:var(--on);color:var(--ink);box-shadow:0 0 0 3px #05070d,0 0 16px 3px var(--k)}
+.tg.on em{background:var(--ink);color:#fff}.tg.on span{color:var(--ink)}
+/* 集滿時柔和閃光 */.tg.full:not(.on){animation:tgup 1.6s ease-in-out infinite}@keyframes tgup{50%{box-shadow:0 0 0 3px #05070d,inset 0 0 0 3px var(--k),0 0 16px 3px var(--k)}}@media(prefers-reduced-motion:reduce){.tg.full{animation:none!important}}
+.adv .play>.log+.swr{margin-top:0}
+/* 平板直放：招式放大，填滿下面 */@media(min-width:761px) and (max-aspect-ratio:5/4) and (min-height:900px){.adv .play>.swr{margin:12px 0;gap:14px}.adv .play>.cmd button{min-height:5.4dvh;font-size:24px}.adv .play>.cmd button span{font-size:18px}.adv .play>.cmd em{font-size:17px}.tg{height:7.6dvh;padding:0 18px}.tg strong{font-size:26px}.tg em{font-size:17px;padding:5px 8px}.tg span{font-size:18px}.zy .tg strong{font-size:23px}.zy .tg span{font-size:16px}}
+@media(min-width:960px) and (max-width:1100px) and (min-aspect-ratio:5/4){.zy .tg em{display:none}}
+@media(max-width:480px){.zy .tg em{display:none}}
+.zy .tg{gap:3px 4px;padding:0 9px}.zy .tg strong{font-size:18px}.zy .tg em{font-size:12px;padding:3px}.zy .tg span{font-size:12.5px;letter-spacing:-.02em}
+.tg .tm{font-style:normal}@media(max-width:360px){.zy .tg .tm{display:none}.tg strong{font-size:18px}.tg em{font-size:12px;padding:3px 4px}.tg span{font-size:13px}.tg{padding:0 8px}}
+@media(min-width:960px) and (min-aspect-ratio:5/4){.adv .play>.swr{grid-column:1;grid-row:2;}.tg{height:clamp(58px,13dvh,100px);padding:0 16px}}
 </style></head><body>
 <nav aria-label="主選單"><div class="wrap"><a class="a home" href="#home">九九勇者</a><a class="a" href="#table">乘法表</a><a class="a" href="#bag">背包</a><button id="snd" aria-pressed="true">音效開</button><button id="zy" aria-pressed="true">注音開</button></div></nav>
 <main id="app"></main>
@@ -363,5 +384,5 @@ zy-i.l::after{left:.14em;top:calc(50% - var(--n)*.17em - .05em);width:.12em;heig
 <script src="pet-armor.js?v=0c6fd155"></script>
 <script src="stage.js?v=0abee01e"></script>
 <script src="zy.js?v=bf51c03c"></script>
-<script src="sfx.js?v=ea6fe0fb"></script><script src="game.js?v=f89ae41a"></script>
+<script src="sfx.js?v=ea6fe0fb"></script><script src="game.js?v=65caa2a7"></script>
 </body></html>
