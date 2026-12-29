@@ -10,6 +10,7 @@
 - 注音讀音：McBopomofo（MIT），https://github.com/openvanilla/McBopomofo
 
 - 五隻寵物與寵物蛋（s/pet1.png 到 s/pet6.png）：自己畫的（build/pets/pets2.py）。
-- 菁英怪：巨鼠、寶箱怪是 LuizMelo（CC0）；毒蛇、毒蟾蜍、狼人、食人魔、地獄犬、火焰法師（改成冰霜法師）、紅龍和倒下的煙霧是 ansimuz（Luis Zuno）的免費素材，部分是 CC0，其餘可自由使用、修改、散布
+- 菁英怪：巨鼠、寶箱怪是 LuizMelo（CC0）；毒蛇、毒蟾蜍、狼人、食人魔、地獄犬、火焰法師（改成冰霜法師）、紅龍（第 9 關頭目）、夢魘馬和倒下的煙霧是 ansimuz（Luis Zuno）的免費素材，部分是 CC0，其餘可自由使用、修改、散布
 - 第 2、4、5 關背景和地面：自己畫的，程式逐格產生（build/complete/bg245.py）。
 - 背景音樂（music.js）和音效（sfx.js）：自己編寫，用程式即時合成，沒有用音檔或取樣。
+- 小怪骷髏烏鴉、沼澤怪、沙漠毒蛛、提燈死神：ansimuz（Luis Zuno）的免費素材，可商用，部分改過顏色和大小
