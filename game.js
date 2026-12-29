@@ -272,15 +272,26 @@ const next=()=>N.find(n=>!S.stars[n])||0;
 
 
 // ---- 聲音 ----
-let ac;const wake=()=>{if(S.mute)return;try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};for(const e of['pointerdown','pointerup','touchend','click'])addEventListener(e,wake,{capture:true,passive:true});/* iPhone 要放開手指才准出聲 */
-const beep=(...fs)=>{if(S.mute)return;try{wake();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch{}};
+let ac;const wake=()=>{if(S.mute)return;try{ac??=new(window.AudioContext||webkitAudioContext)();Music.bus(ac);if(ac.state!=='running'&&!document.hidden)ac.resume()}catch{}};for(const e of['pointerdown','pointerup','touchend','click'])addEventListener(e,wake,{capture:true,passive:true});/* iPhone 要放開手指才准出聲 */
+const beep=(...fs)=>{if(S.mute)return;try{wake();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.bus||ac.destination);o.start(t);o.stop(t+.24)})}catch{}};
 const canSay='speechSynthesis'in window;
 const say=t=>{if(!canSay)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices(),z=v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang));u.lang='zh-TW';u.rate=.8;if(z)u.voice=z;speechSynthesis.speak(u)};
 if(canSay)speechSynthesis.getVoices();
 // 省電畫面：關掉新背景、光束、霧氣和前景（只記在這台裝置）
 let LITE=false;try{LITE=localStorage['jiujiu-lite']==='1'}catch{}Stage.lite=LITE;
-const setSnd=()=>{const b=$('#snd');b.textContent='音效'+(S.mute?'關':'開');b.setAttribute('aria-pressed',!S.mute)};
-$('#snd').onclick=()=>{S.mute=!S.mute;if(SV)SV.mute=S.mute;save();setSnd();beep(660)};setSnd();
+/* 背景音樂：看現在在哪裡、打誰，自動換曲。離開畫面或靜音時整個停下來 */
+const SONG=['','grass','cave','grass','cave','desert','desert','fire','snow','fire'],song=()=>{if(view!=='play'&&view!=='rogue'||!G||G.st==='off')return'home';if(G.end)return'home';if(G.bk)return'king';if(view==='play'&&G.foe&&(G.foe[0]==='b'||G.foe[0]==='h'))return'boss';return G.sv?'fire':SONG[G.n]||'grass'};
+setInterval(()=>{if(ac&&!S.mute&&!document.hidden)Music.want(song())},300);document.addEventListener('visibilitychange',()=>{try{if(ac)document.hidden||S.mute?ac.suspend():ac.resume()}catch{}});
+const setSnd=()=>{const b=$('#snd');b.textContent=S.mute?'靜音':'音量';b.setAttribute('aria-label',S.mute?'音量，現在靜音':'音量')};
+const mute=v=>{S.mute=v;if(SV)SV.mute=v;save();setSnd();try{if(v)ac?.suspend();else wake()}catch{}};
+/* 音量視窗：音樂、音效分開調，拉的時候馬上聽得到 */
+const volBox=()=>{if($('.sure'))return;const F=document.activeElement,d=document.createElement('div');d.className='sure vol';const row=(k,t,v)=>`<label class="vr"><b>${t}</b><input type="range" min="0" max="100" step="5" id="v${k}" value="${Math.round(v*100)}" aria-label="${t}大小"><output class="nz" id="o${k}"></output></label>`;
+ d.innerHTML=`<div class="win" role="dialog" aria-modal="true" aria-label="音量"><h3>音量</h3>${row('m','音樂',Music.v[0])}${row('s','音效',Music.v[1])}<div class="row"><button id="vq" class="line"></button><button id="vx" class="yel">好了</button></div></div>`;app.append(d);
+ const show=()=>{$('#om').textContent=S.mute?0:$('#vm').value;$('#os').textContent=S.mute?0:$('#vs').value;$('#vq').textContent=S.mute?'打開聲音':'靜音';d.classList.toggle('off',!!S.mute)},on=()=>{if(S.mute)mute(false)};
+ const close=()=>{d.remove();removeEventListener('keydown',key);F?.focus?.()},key=e=>{if(e.key==='Escape')close()};addEventListener('keydown',key);
+ $('#vm').oninput=e=>{on();Music.vol(e.target.value/100,null);show()};$('#vs').oninput=e=>{on();Music.vol(null,e.target.value/100);show()};$('#vs').onchange=()=>beep(660,880);
+ $('#vq').onclick=()=>{mute(!S.mute);show();if(!S.mute)beep(660)};$('#vx').onclick=close;d.onclick=e=>{if(e.target===d)close()};show();$('#vx').focus({preventScroll:true})};
+$('#snd').onclick=volBox;setSnd();
 
 // ---- 首頁 ----
 const PASS='5566';   // 開放所有關卡和通關道具的密碼。S.open 是 2 才算用密碼開的，舊的勾選不算

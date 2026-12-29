@@ -2,7 +2,7 @@
 // 時間（毫秒）要對上 stage.js 的 act()：招式的動作時間改了，這裡的 T 也要一起改
 window.SFX=(()=>{
 let A,out,noise;
-const setup=ac=>{if(A===ac)return;A=ac;const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;c.attack.value=.002;c.release.value=.12;out=ac.createGain();out.gain.value=.44;out.connect(c).connect(ac.destination);
+const setup=ac=>{if(A===ac)return;A=ac;const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=6;c.attack.value=.002;c.release.value=.12;out=ac.createGain();out.gain.value=.44;out.connect(c).connect(ac.bus||ac.destination);
  const n=ac.sampleRate,b=ac.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;noise=b};
 const env=(t,d,v,a)=>{const g=A.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(out);return g};
 // 音：從 f0 滑到 f1；雜訊：經過濾波，中心頻率從 f0 滑到 f1
