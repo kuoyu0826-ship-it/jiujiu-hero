@@ -299,7 +299,7 @@ const uRB=(l,X,Y)=>{Q('ring',X,Y,{r:16+l*12,w:2,c:RB,d:.5});if(l>1)Q('rays',X,Y,
 function draw1(a,G){const fwH=fwNow()&&isHero('s/'+a.k)&&a.a!=='die',im=bodyIm(a),f=frame(a);if(!im.ok)return;const px=Math.round(a.x-camx),py=Math.round(G+a.y);x.save();x.translate(px,py);if(a.f<0)x.scale(-1,1);x.globalAlpha=a.al;if(a.k[0]==='p'&&a.k[1]!=='e'&&!ultra(a.k)&&up2(a.k)&&f[2]<419&&f[3]<299){sil(im,f,GLOW(a.k)||HALO.p);const T=STILL?1.3:clock;const N=a.k.length===4?+a.k[2]:0;for(const[n,o]of[[4,.12],[3,.16],[2,.3],[1,.45]].slice([3,2,1,0][N])){x.globalAlpha=a.al*o;x.drawImage(off,0,0,f[2],f[3],f[4]-n*9-Math.round(Math.sin(T*3+n)*2),f[5],f[2],f[3])}x.globalAlpha=a.al}legend(a,f,true);if(swO&&a===hero){/* 超級裝甲的翅膀：在超越特效前面、身體後面（使用者 2026-12-28 14:17） */x.save();if(a.f<0)x.scale(-1,1);x.translate(-px,-py);supWings(swG,swO);x.restore();x.globalAlpha=a.al}fwH?fwDraw(a,f,true):wfx(a,f,true);
  if(a.gold){sil(im,f,'#ffe03a');for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(off,0,0,f[2],f[3],f[4]+dx,f[5]+dy,f[2],f[3])}
  if(a.glow&&f[2]<419&&f[3]<299){sil(im,f,Math.sin(clock*14)>0?'#ffe27a':'#ff9a3a');for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])x.drawImage(off,0,0,f[2],f[3],f[4]+dx,f[5]+dy,f[2],f[3])}
- x.drawImage(im,f[0],f[1],f[2],f[3],f[4],f[5],f[2],f[3]);if(a.gold){sil(im,f,'#e89a00');x.globalCompositeOperation='lighter';x.globalAlpha=a.al*.6;x.drawImage(off,0,0,f[2],f[3],f[4],f[5],f[2],f[3]);x.globalCompositeOperation='source-over';if(a.k==='s1')x.drawImage(off,0,0,f[2],f[3],f[4],f[5],f[2],f[3]);x.globalAlpha=a.al}if(ultra(a.k)&&f[2]<419&&f[3]<299)dye(a,f);if(a.flash>0&&f[2]<419&&f[3]<299){sil(im,f,a.fc||'#fff');x.drawImage(off,0,0,f[2],f[3],f[4],f[5],f[2],f[3])}legend(a,f,false);fwH?fwDraw(a,f,false):wfx(a,f,false);x.restore()}
+ x.drawImage(im,f[0],f[1],f[2],f[3],f[4],f[5],f[2],f[3]);if(a.gold){sil(im,f,'#e89a00');x.globalCompositeOperation='lighter';x.globalAlpha=a.al*.6;x.drawImage(off,0,0,f[2],f[3],f[4],f[5],f[2],f[3]);x.globalCompositeOperation='source-over';x.globalAlpha=a.al}if(ultra(a.k)&&f[2]<419&&f[3]<299)dye(a,f);if(a.flash>0&&f[2]<419&&f[3]<299){sil(im,f,a.fc||'#fff');x.drawImage(off,0,0,f[2],f[3],f[4],f[5],f[2],f[3])}legend(a,f,false);fwH?fwDraw(a,f,false):wfx(a,f,false);x.restore()}
 // 強化時沿著角色輪廓發光，每個職業一種顏色，慢慢明暗
 const HALO={w:'#ffc83a',p:'#3affc8',a:'#58b8ff',m:'#fff2a0',d:'#d070ff'},DIR=[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]];
 const GLOW=k=>{const e=WFX[k.slice(0,3)];return e&&(e.r[0]||e.c[1])};   // 造型變身時，光暈和閃電跟武器特效同色
@@ -597,7 +597,7 @@ function build(region,l){reg=region;bakes={};sc=SCN[region];L=l;ents={};fx=[];wa
  if(region==='home'){let X=-330;for(const[n,g]of[['tohousec',10],['tobarrel',30],['tohousea',8],['tostreetlamp',26],['towell',60],['tostreetlamp',30],['tohouseb',12],['towagon',30],['tohousec',16],['tostreetlamp',10],['tohousea',20],['tocratestack',10],['tohouseb',10]]){sc.pl.push([n,X]);X+=IM[n][0]+g}}
  else if(sc.o.length){let X=-260,i=region;while(X<l*U+500){const[n,g]=sc.o[i++%sc.o.length];sc.pl.push([n,X+mod(i*53,70)]);X+=g+40}}
  for(const[n]of[...sc.l,sc.g,...sc.pl.map(p=>[p[0]])])load('g/'+n);load('s/fx');snapCam=true}
-const bk=m=>m.k.replace('h','b'),foe=()=>ents[foeId]?.m,big=()=>ents[foeId]?.k==='boss',/* 菁英怪比較寬，站遠一點 */half=()=>/^e\d/.test(foe()?.k)?fw(foe()).w/2:0,gap=()=>!big()?Math.max(58,Math.round(half()+30)):{b1:92,b0:84,b7:80,b9:84}[bk(foe())]||74,fw=m=>{const f=A[m.k].idle[0];return{h:-f[5],w:f[2]}};
+const bk=m=>m.k.replace('h','b'),foe=()=>ents[foeId]?.m,big=()=>ents[foeId]?.k==='boss',/* 菁英怪比較寬，站遠一點 */half=()=>/^e\d/.test(foe()?.k)?fw(foe()).w/2:0,gap=()=>!big()?Math.max(58,Math.round(half()+30)):{b1:92,b0:84,b7:80,/* 巨龍很長，尾巴可以超出手機畫面，但勇者一定要看得到 */b9:94}[bk(foe())]||74,fw=m=>{const f=A[m.k].idle[0];return{h:-f[5],w:f[2]}};
 // ---- 造型專屬的打怪特效 ----
 // QD：用像素點畫的圖形；p 是進度 0~1，X、Y 是畫面座標，G 是地面高度
 const dotq=(X,Y,w,c,o)=>{x.globalAlpha=Math.max(0,Math.min(1,o));x.fillStyle=c;x.fillRect(Math.round(X),Math.round(Y),w,w)},pick=(c,i)=>c[mod(i,c.length)],ease=p=>1-(1-p)*(1-p);
@@ -828,7 +828,7 @@ const ring=(X,Y,r,c,p)=>{X=Math.round(X);Y=Math.round(Y);const n=Math.round(r*7)
 const busy=()=>hero.a!=='idle';
 // 戰鬥時鏡頭的中心：勇者左緣到怪物右緣的正中間（用待機圖的寬度，攻擊動作不會讓鏡頭晃）
 const duoX=()=>{const m=foe(),f=A[m.k].idle[0],X=m.hx??m.x;return(X-gap()-16+X-f[4])/2};
-const camT=()=>{const w=W;if(mode==='home'&&hero)return hero.x-(w>300?w*.7:w*.5)+(w>300?0:0);if(mode==='battle'&&foe())return duoX()-w/2;if(!hero)return -20;if(mode==='end')return hero.x-w/2;return hero.x-w*.38};
+const camT=()=>{const w=W;if(mode==='home'&&hero)return hero.x-(w>300?w*.7:w*.5)+(w>300?0:0);if(mode==='battle'&&foe())return Math.min(duoX()-w/2,(foe().hx??foe().x)-gap()-34);if(!hero)return -20;if(mode==='end')return hero.x-w/2;return hero.x-w*.38};
 let gY=0,wide=false;
 // 電腦鏡頭近，靠近大頭目時地面往下移一點，頭才不會被切到
 let bdn=0;const bossDown=()=>{const b=Object.values(ents).find(e=>e.k==='boss'&&!e.dead);const v=b?.m?Math.max(0,Math.min(H-7,fw(b.m).h+3)-H*.86):0;/* 生存模式怪物一隻接一隻，地面慢慢移，不要跳 */if(sc.ax!=null||key[0]==='k')return bdn+=(v-bdn)*(STILL?1:.12);return v*near()};
