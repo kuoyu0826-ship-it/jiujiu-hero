@@ -1,5 +1,5 @@
 // 背景音樂：旋律、和弦都是自己寫的，用程式即時合成，沒有用任何音檔或取樣。
-// 先在背景把整首算成一段聲音再重複播，玩的時候幾乎不耗電。Music.want(曲名) 換曲，Music.vol(音樂, 音效) 調音量
+// 音樂預設關閉（使用者 2026-12-30 要求），在「音量」拉開就會播，之後記住。先在背景把整首算成一段聲音再重複播，玩的時候幾乎不耗電。Music.want(曲名) 換曲，Music.vol(音樂, 音效) 調音量
 window.Music=(()=>{
 // 旋律：一小節 8 格（八分音符），「.」延長，「-」休止。每首 16 小節，照 A A' B A' 排：開頭的短句會一直回來，B 段換一句再回家。
 // 「勇者主題」（mi－re do sol｜la－sol mi）在首頁、草原是完整版，頭目戰的 B 段用大調再現，魔王城改成小調。和弦「Dm+G」是半小節換一次
@@ -81,7 +81,7 @@ async function synth(k,part=3){const S=parse(k),e8=30/S.bpm,bar=e8*8,N=Math.roun
  const D=Math.round(e8*2*SR);let lp=0;for(let i=D;i<L;i++){lp+=(wet[i-D]-lp)*.42;wet[i]+=lp*.22;dry[i]+=lp*.13;if(!(i&65535))await rest()}
  for(let i=N;i<L;i++)dry[i-N]+=dry[i];let e=0;for(let i=0;i<N;i++)e+=dry[i]*dry[i];const g=.13/Math.sqrt(e/N),o=dry.subarray(0,N);for(let i=0;i<N;i++){const v=o[i]*g,m=Math.abs(v);o[i]=m<.6?v:Math.sign(v)*(.6+.38*Math.tanh((m-.6)/.38))}return o}
 const render=async k=>{const d=await synth(k),b=A.createBuffer(1,d.length,SR);b.copyToChannel(d,0);return b};
-let A=null,mg=null,sg=null,now='',cur=null,busy='',vm=.5,vs=1,held=false;const cache=new Map(),KEEP=3;
+let A=null,mg=null,sg=null,now='',cur=null,busy='',vm=0,vs=1,held=false;const cache=new Map(),KEEP=3;
 const amp=v=>v*v*1.3,later=f=>(window.requestIdleCallback||setTimeout)(f);
 try{const v=JSON.parse(localStorage['jiujiu-vol']||'0');if(v){vm=Math.min(1,Math.max(0,+v[0]||0));vs=Math.min(1,Math.max(0,+v[1]||0))}}catch{}
 const fade=(n,t)=>{try{n.g.gain.cancelScheduledValues(A.currentTime);n.g.gain.setTargetAtTime(0,A.currentTime,t/3);n.s.stop(A.currentTime+t*2)}catch{}};
